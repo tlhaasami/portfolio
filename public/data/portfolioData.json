@@ -1,29 +1,29 @@
 {
-  "name": "TALHA SAMI",
+  "name": "Talha Sami",
   "titles": [
     "Full Stack Engineer",
     "Automation Expert",
     "Mobile Developer"
   ],
-  "aboutHeading": "Bridging the gap between complex engineering and clear strategy.",
-  "aboutParagraph": "I am a software engineer specializing in building robust, scalable applications from the ground up, with a technical foundation spanning full-stack web architectures, cross-platform mobile development, and workflow automation. Writing clean, high-performance code is only half the equation; my true strength lies in communication strategy—translating intricate technical requirements into clear, actionable roadmaps that bridge the divide between development teams and stakeholders to deliver a seamless user experience aligned with the business vision.",
-  "aboutImage": "/data/images/profilePic.png",
+  "aboutHeading": "I like the part where software meets the people using it.",
+  "aboutParagraph": "I'm a software engineer working across web, mobile and workflow automation. Much of my recent work is for businesses that want less manual admin: lead follow-up, appointment booking and reporting.\nI build the app, connect the systems behind it, and explain the trade-offs in plain language so everyone knows what is being built and why. I have also helped teach programming labs at FAST-NUCES.",
+  "aboutImage": "/site/talha-sami.webp",
   "experiences": [
     {
-      "company": "SEAL LAB",
-      "role": "AI/ML intern",
+      "company": "SEAL Lab",
+      "role": "AI/ML Intern",
       "duration": "Jul 2026 - Present",
       "logo": "/experience-logos/seal-lab.webp",
-      "description": "Designed and developed AI-powered software solutions using modern Machine Learning and LLM technologies.\nContributed to software architecture, API integrations, and model optimization to address critical business challenges.\nImplemented workflow automation systems to streamline internal research and development processes.\nCollaborated with engineering teams to deploy ML models into highly scalable production environments.",
+      "description": "Build AI features and LLM integrations for the lab's software.\nAutomate internal research and development workflows, and help deploy machine learning models.",
       "linkedin": "https://www.linkedin.com/company/software-engineering-and-automation-lab-seal/posts/?feedView=all",
-      "website": "https://www.linkedin.com/company/software-engineering-and-automation-lab-seal/posts/?feedView=all"
+      "website": ""
     },
     {
       "company": "Quick Escapes",
       "role": "Full Stack Developer",
       "duration": "Jul 2026 - Present",
       "logo": "/experience-logos/quick-escapes.webp",
-      "description": "Developing and maintaining responsive full-stack web applications to enhance customer engagement and user experience.\nIntegrating modern frontend UI components with scalable backend systems and databases.\nDesigning robust API endpoints to streamline third-party service connections and travel booking processes.\nOptimizing website performance and search engine visibility across dynamic client platforms.",
+      "description": "Build and maintain full-stack web applications, from interface components to databases.\nDesign the APIs that connect them to third-party services.",
       "linkedin": "https://www.linkedin.com/company/quickescapes/",
       "website": "https://quickescapesglobal.com/"
     },
@@ -32,7 +32,7 @@
       "role": "Senior Automation Engineer",
       "duration": "Jan 2026 - Present",
       "logo": "/experience-logos/quick-holidays-logo.webp",
-      "description": "Managed CRM automation systems using GoHighLevel, n8n, and Make.com.\nBuilt lead management pipelines and automated follow-up sequences to maximize customer acquisition.\nDesigned automated appointment booking workflows and real-time client tracking dashboards.\nOptimized system efficiency, reducing manual administration times and workflow friction.",
+      "description": "Run CRM automation across GoHighLevel, n8n and Make.com.\nBuilt the lead pipelines, follow-up sequences, appointment booking and client tracking dashboards.",
       "linkedin": "",
       "website": "https://www.quickholidays.co.uk/"
     },
@@ -41,7 +41,7 @@
       "role": "Automation Expert",
       "duration": "Jan 2026 - Jun 2026",
       "logo": "/experience-logos/GPS-Logo.webp",
-      "description": "Specialized as a GoHighLevel expert managing CRM pipelines and cold-to-warm lead conversion.\nDeveloped automated lead nurturing workflows to dramatically reduce manual workloads.\nIntegrated cross-channel notification triggers and engagement tracking tools for the sales team.\nMonitored pipeline analytics to refine communication strategies and boost rental lease conversions.",
+      "description": "Managed GoHighLevel pipelines and automated lead nurturing.\nSet up notifications and engagement tracking for the sales team.",
       "linkedin": "https://www.linkedin.com/company/gpsrenting/posts/?feedView=all",
       "website": "https://gpsrenting.com/"
     },
@@ -50,16 +50,16 @@
       "role": "Automation Specialist",
       "duration": "Mar 2026 - Jun 2026",
       "logo": "/experience-logos/KWJA-logo.webp",
-      "description": "Built custom automation systems for CRM and business workflows using GoHighLevel, n8n, and Make.com.\nConnected multiple cloud applications to synchronize database records and lead information.\nOptimized automated follow-up sequences and lead management architectures for client accounts.",
+      "description": "Built CRM and business automations with GoHighLevel, n8n and Make.com.\nConnected cloud apps so lead and database records stay in sync.",
       "linkedin": "https://www.linkedin.com/company/kwja-holdings/",
       "website": ""
     },
     {
       "company": "Verxeon",
-      "role": "GHL(GoHighLevel) Expert",
+      "role": "GoHighLevel Expert",
       "duration": "Feb 2026 - Jun 2026",
       "logo": "/experience-logos/verxeon.webp",
-      "description": "Designed custom workflow automations and integrated external APIs within the GoHighLevel ecosystem.\nDeveloped AI-assisted processes using n8n to elevate business efficiency and customer response speed.\nConducted performance testing on automated CRM triggers to ensure reliable, high-uptime delivery.",
+      "description": "Built GoHighLevel automations and connected external APIs.\nAdded AI-assisted steps in n8n and tested CRM triggers for reliability.",
       "linkedin": "https://www.linkedin.com/company/verxeon/posts/?feedView=all",
       "website": "https://www.verxeon.com/"
     },
@@ -68,7 +68,7 @@
       "role": "Programming, Teaching & Research",
       "duration": "Aug 2025 - Jun 2026",
       "logo": "/experience-logos/fastnuislamabadofficial_logo.webp",
-      "description": "Assisted students with coding, debugging, and resolving programming tasks in lab environments.\nClarified core programming, object-oriented concepts, structural logic, and data structures.\nSupported faculty in preparing coursework files, grading lab assignments, and conducting evaluations.\nGuided students on initial programming foundations, teaching and research best practices.",
+      "description": "Helped students with programming, debugging, object-oriented design and data structures in labs.\nPrepared coursework, graded assignments and supported evaluations.",
       "linkedin": "https://www.linkedin.com/school/fast-nuces/",
       "website": "https://nu.edu.pk/"
     }
@@ -81,9 +81,9 @@
     "pauseOnHover": true,
     "scaleOnHover": true
   },
-  "contactSubheading": "WE'RE HERE TO HELP YOU",
-  "contactHeading": "Discuss Your Project & Engineering Needs",
-  "contactParagraph": "Are you looking for high-performance systems, robust automation workflows, or backend integrations tailored to your requirements? Reach out to start a conversation.",
+  "contactSubheading": "",
+  "contactHeading": "Make me an offer",
+  "contactParagraph": "A new product, a broken workflow, or a rough idea. A few sentences is enough to start.",
   "contactEmail": "tlhaasami@gmail.com",
   "contactPhone": "+923139549737",
   "socials": [
@@ -180,12 +180,12 @@
   ],
   "accentColor": "#0066FF",
   "contactInterests": [
-    "Frontend Development",
-    "Backend Systems",
-    "DevOps & Cloud Architecture",
-    "Workflow Automation",
-    "Full-Stack Project",
-    "Consulting / General Inquiry"
+    "A web app",
+    "Workflow automation",
+    "AI features",
+    "A mobile app",
+    "A role on your team",
+    "Something else"
   ],
   "certificates": [
     {
@@ -196,7 +196,7 @@
       "visible": true
     },
     {
-      "name": "Google Prompt Essentials",
+      "name": "Google Prompting Essentials",
       "issuer": "Google",
       "image": "/data/certificates/GooglePromptingEssentials.png",
       "link": "https://www.coursera.org/account/accomplishments/verify/TJXKDRICE7HK",
@@ -220,7 +220,7 @@
       "name": "Intro to Machine Learning",
       "issuer": "Kaggle",
       "image": "/data/certificates/Talha Sami - Intro to Machine Learning.png",
-      "link": "http://kaggle.com/learn/certification/tlhaasami/intro-to-machine-learning",
+      "link": "https://www.kaggle.com/learn/certification/tlhaasami/intro-to-machine-learning",
       "visible": true
     },
     {
@@ -254,55 +254,141 @@
   ],
   "achievements": [
     {
-      "name": "NaSCON Speed Programming",
-      "issuer": "NaSCON Competition",
+      "name": "NaSCon speed programming, participant",
+      "issuer": "FAST-NUCES Islamabad",
       "image": "/data/competitions/Nascon.png",
       "link": "",
-      "visible": true
+      "visible": true,
+      "year": "2025",
+      "won": false
     },
     {
-      "name": "FETX Winner",
-      "issuer": "FETX Engineering Competition",
-      "image": "/data/competitions/FETX_Winner.png",
+      "name": "Speed Programming, 1st place",
+      "issuer": "FETEX-24, International Islamic University Islamabad",
+      "image": "/site/fetex.webp",
       "link": "",
-      "visible": true
+      "visible": true,
+      "year": "2024",
+      "won": true
     },
     {
-      "name": "Bug Buster Winner",
-      "issuer": "Speed Programming Competition",
-      "image": "/data/competitions/BugBuster.png",
+      "name": "Bug Busters, winning team",
+      "issuer": "SOVENTURE, FAST-NUCES Islamabad",
+      "image": "/site/bug-busters.webp",
       "link": "",
-      "visible": true
+      "visible": true,
+      "year": "",
+      "won": true
     },
     {
-      "name": "CodeAir Hackathon Winner",
-      "issuer": "CodeAir Hackathon",
+      "name": "CodeAir hackathon, participant",
+      "issuer": "Microsoft Learn Student Ambassadors, Air University",
       "image": "/data/competitions/CodeAir.png",
       "link": "",
-      "visible": true
+      "visible": true,
+      "year": "",
+      "won": false
     }
   ],
   "featuredProjects": [
     {
+      "name": "Quick Holidays ERP",
+      "id": "quick-holidays-erp",
+      "tagline": "One system for a whole visa and travel company",
+      "description": "Leads, customers, case files, staff and money live in one shared set of records, so nothing is typed twice. Each role signs in to its own version, from sales agent to finance to CEO.",
+      "image": "/site/quick-holidays-erp.webp",
+      "liveLink": "",
+      "techStack": [
+        "Next.js",
+        "React",
+        "TypeScript",
+        "Supabase",
+        "PostgreSQL",
+        "Playwright"
+      ],
+      "details": "",
+      "points": [
+        "Lead boards, follow-ups, calls and team chat for the sales floor",
+        "Double-entry accounts, expenses, refunds and approvals for finance",
+        "Attendance, leave, payroll and training for HR"
+      ],
+      "note": "An internal system, built with a teammate. The demo uses invented people and figures.",
+      "video": "/site/quick-holidays-erp.mp4"
+    },
+    {
+      "name": "WhatsApp Inbox",
+      "id": "whatsapp-inbox",
+      "tagline": "Up to five WhatsApp numbers in one desktop inbox",
+      "description": "A Windows app that brings personal, shop, work and support numbers into one list, and keeps every chat on your own computer.",
+      "image": "/site/whatsapp-inbox.webp",
+      "video": "/site/whatsapp-inbox.mp4",
+      "liveLink": "",
+      "techStack": [
+        "Electron",
+        "React",
+        "TypeScript",
+        "PostgreSQL",
+        "Tailwind CSS",
+        "Playwright"
+      ],
+      "details": "",
+      "points": [
+        "AI suggests replies, and answers questions with links to the messages it used",
+        "Search across every message, file and document",
+        "Blur, screen protection and PIN-locked hidden chats"
+      ],
+      "note": "An independent app, not made by or connected with WhatsApp. The demo uses invented chats."
+    },
+    {
+      "name": "CrackAgents",
+      "id": "crackagents",
+      "tagline": "Run Claude Code on your laptop from WhatsApp",
+      "description": "Send a task to a private WhatsApp group while you are out. Claude Code does the work on your laptop at home and replies in the same chat.",
+      "image": "/site/crackagents.webp",
+      "video": "/site/crackagents.mp4",
+      "liveLink": "",
+      "techStack": [
+        "Node.js",
+        "JavaScript",
+        "Claude Code",
+        "MCP"
+      ],
+      "details": "",
+      "points": [
+        "Choose who can give it work, and how much it may do without asking",
+        "Approve or refuse a step by replying yes or no",
+        "Undo the last change with one message"
+      ],
+      "note": "An independent app, not made by WhatsApp or Anthropic. The demo uses invented chats."
+    },
+    {
       "name": "Agent LifeLine",
-      "tagline": "Premium GHL CRM Analytics & AI Operations Assistant",
-      "description": "A premium operations intelligence hub that automates GHL CRM data analysis, daily backup sync, and context-bound AI querying.",
-      "image": "/project-hero-sections/Agent-LifeLine.png",
+      "tagline": "Sales operations dashboard for GoHighLevel teams",
+      "description": "Brings calls, messages, bookings and pipeline changes into one view, so a manager can see how each sales agent's day is going.",
+      "image": "/site/agent-lifeline.webp",
       "liveLink": "https://agent-lifeline.netlify.app/",
       "techStack": [
         "React",
         "Next.js",
-        "TypeScript",
+        "JavaScript",
         "Tailwind CSS",
-        "OpenAI API",
+        "Gemini API",
         "GoHighLevel"
       ],
-      "details": "LifeLine consolidates GHL sales agent performance metrics, talk times, conversion pipeline updates, and message logs into a glassmorphic dark-mode dashboard. Features include multi-format CSV/JSON file ingestion, automated backup to GitHub repository logs, and a secure context-bound AI Operations Assistant with system safeguard lockout rules."
+      "details": "",
+      "id": "agent-lifeline",
+      "points": [
+        "Drop in the day's CSV exports and get a full report",
+        "Follow each agent's calls and messages on a timeline",
+        "Ask the built-in AI assistant about the numbers"
+      ],
+      "note": "The demo uses sample data.",
+      "video": "/site/agent-lifeline.mp4"
     },
     {
       "name": "Quick Escapes",
-      "tagline": "Premium Full-Stack Travel & Escape Booking Platform",
-      "description": "A responsive web application built with the MERN stack to streamline holiday rentals and client booking management.",
+      "tagline": "Website for a business outsourcing company",
+      "description": "A responsive MERN site presenting the company's services, industries and technology, with light and dark themes.",
       "image": "/project-hero-sections/quick-escapes.webp",
       "liveLink": "https://quickescapesglobal.com/",
       "techStack": [
@@ -312,12 +398,13 @@
         "Node.js",
         "Tailwind CSS"
       ],
-      "details": "Quick Escapes handles real-time accommodation lookups, booking confirmations, client billing receipts, and responsive trip schedules. Built to handle secure booking gateways and user profile data securely."
+      "details": "",
+      "id": "quick-escapes"
     },
     {
       "name": "GPS Renting CRM",
-      "tagline": "Automation Pipeline & Real Estate Lead Orchestrator",
-      "description": "An enterprise CRM pipeline and lead nurture engine automated within the GoHighLevel (GHL) ecosystem.",
+      "tagline": "Lead automation for a Seattle property manager",
+      "description": "GoHighLevel pipelines that move rental leads from first contact to follow-up, with calendar sync and team notifications.",
       "image": "/project-hero-sections/gps-renting.webp",
       "liveLink": "https://gpsrenting.com/",
       "techStack": [
@@ -326,12 +413,13 @@
         "Make.com",
         "Zapier"
       ],
-      "details": "Automates cold-to-warm tenant acquisition pipelines, card notifications, calendar synchronization, and follow-up sequences. Substantially lowered operational overhead by reducing manual staff outreach tasks."
+      "details": "The screenshot shows the client's public site. The automation runs behind it.",
+      "id": "gps-renting"
     },
     {
       "name": "Orafile",
-      "tagline": "Interactive 3D File Sharing & Collaboration Hub",
-      "description": "A collaborative file sharing portal built on the MERN stack featuring immersive 3D scene visualizer elements.",
+      "tagline": "Digital record for dental implant patients",
+      "description": "A MERN product where patients keep implant details, X-rays and medical records together.",
       "image": "/project-hero-sections/orafile.webp",
       "liveLink": "https://www.orafile.com/",
       "techStack": [
@@ -342,12 +430,13 @@
         "Express",
         "WebGL"
       ],
-      "details": "Orafile integrates high-speed file transfers, secure database management, user authorization, and a state-of-the-art interactive 3D WebGL scene where users can interact with model structures and files in real-time."
+      "details": "Includes an interactive 3D scene built with Three.js and WebGL.",
+      "id": "orafile"
     },
     {
-      "name": "Quick Holidays",
-      "tagline": "Dynamic Vacation Package Booking & CRM Portal",
-      "description": "A robust holiday and itinerary booking platform built with the MERN stack and integrated with automated backoffice CRM logic.",
+      "name": "Visa website",
+      "tagline": "Schengen visa service for UK residents",
+      "description": "A MERN site for enquiries and client logins, connected to back-office CRM automation in n8n.",
       "image": "/project-hero-sections/quick-holidays.webp",
       "liveLink": "https://www.quickholidays.co.uk/",
       "techStack": [
@@ -357,7 +446,8 @@
         "Node.js",
         "n8n"
       ],
-      "details": "Enables travelers to browse packages, build custom holiday itineraries, track active bookings, and contact support representatives. Automated confirmation emails and payment workflows upon booking completion."
+      "details": "",
+      "id": "quick-holidays"
     },
     {
       "name": "Personal Portfolio",
@@ -372,7 +462,9 @@
         "Tailwind CSS",
         "Three.js"
       ],
-      "details": "Features a fully interactive typewriter loader, fullscreen auto-play video section with dark/light mode blend gradients, and an advanced custom admin settings panel to modify page contents and save to local storage."
+      "details": "Features a fully interactive typewriter loader, fullscreen auto-play video section with dark/light mode blend gradients, and an advanced custom admin settings panel to modify page contents and save to local storage.",
+      "visible": false,
+      "id": "personal-portfolio"
     }
   ],
   "secondaryProjects": [

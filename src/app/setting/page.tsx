@@ -72,14 +72,7 @@ export default function AdminSettings() {
         setErrorMsg("Access Denied: Invalid Passcode.");
       }
     } catch (err) {
-      // Fallback for older browsers without subtle crypto
-      if (password === "talha123") {
-        setIsAuthorized(true);
-        sessionStorage.setItem("admin-authorized", "true");
-        setErrorMsg("");
-      } else {
-        setErrorMsg("Access Denied: Invalid Passcode.");
-      }
+      setErrorMsg("This browser cannot verify the passcode. Open the page over HTTPS.");
     }
   };
 

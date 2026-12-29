@@ -1,60 +1,39 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Archivo } from "next/font/google";
 import "../styles/tailwind.css";
-import Navbar from "@/components/layout/Navbar";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+const archivo = Archivo({
+  variable: "--font-archivo",
   subsets: ["latin"],
-  preload: false,
+  axes: ["wdth"],
 });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-  preload: false,
-});
+const siteUrl = "https://tlhaasami.netlify.app";
+const title = "Talha Sami | Full-stack and automation engineer";
+const description =
+  "Talha Sami builds full-stack web apps and the automation behind them, using React, Next.js, Node.js, GoHighLevel and n8n.";
 
 export const metadata: Metadata = {
-  title: "TALHA SAMI | Portfolio",
-  description:
-    "Talha Sami is a Full Stack Engineer, Automation Expert, and Mobile Developer specializing in building robust, scalable applications and bridging the gap between complex engineering and clear strategy.",
+  title,
+  description,
+  openGraph: {
+    title,
+    description,
+    url: siteUrl,
+    type: "website",
+    images: [{ url: `${siteUrl}/site/og.jpg`, width: 1200, height: 630, alt: "Talha Sami" }],
+  },
+  twitter: { card: "summary_large_image" },
 };
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html
       lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
-      suppressHydrationWarning
+      className={`${archivo.variable} dark scrollbar-none antialiased`}
       data-scroll-behavior="smooth"
     >
-      <head>
-        <script
-          dangerouslySetInnerHTML={{
-            __html: `
-              try {
-                const theme = localStorage.getItem('portfolio-theme') || 'dark';
-                if (theme === 'dark') {
-                  document.documentElement.classList.add('dark');
-                } else {
-                  document.documentElement.classList.remove('dark');
-                }
-              } catch (_) {}
-            `,
-          }}
-        />
-      </head>
-      <body className="min-h-full flex flex-col bg-background text-foreground transition-colors duration-300 selection:bg-foreground selection:text-background">
-        <Navbar />
-        <div className="flex-1 flex flex-col">
-          {children}
-        </div>
-      </body>
+      <body className="flex min-h-dvh flex-col">{children}</body>
     </html>
   );
 }

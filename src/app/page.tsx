@@ -1,501 +1,356 @@
-"use client";
-
-import { useEffect, useState, useRef } from "react";
-import dynamic from "next/dynamic";
-import { motion, AnimatePresence } from "framer-motion";
-import RotatingText from "@/components/ui/RotatingText";
-import VariableProximity from "@/components/ui/VariableProximity";
-
-const About = dynamic(() => import("@/components/About"), {
-  ssr: false,
-  loading: () => <div className="max-w-7xl mx-auto px-6 py-24 min-h-[500px] bg-neutral-100/20 dark:bg-zinc-900/10 animate-pulse rounded-3xl" />
-});
-
-const Experience = dynamic(() => import("@/components/Experience"), {
-  ssr: false,
-  loading: () => <div className="max-w-7xl mx-auto px-6 py-24 min-h-[400px] bg-neutral-100/20 dark:bg-zinc-900/10 animate-pulse rounded-3xl" />
-});
-
-const TechStack = dynamic(() => import("@/components/TechStack"), {
-  ssr: false,
-  loading: () => <div className="max-w-7xl mx-auto px-6 py-24 min-h-[400px] bg-neutral-100/20 dark:bg-zinc-900/10 animate-pulse rounded-3xl" />
-});
-
-const Projects = dynamic(() => import("@/components/Projects"), {
-  ssr: false,
-  loading: () => <div className="max-w-7xl mx-auto px-6 py-24 min-h-[600px] bg-neutral-100/20 dark:bg-zinc-900/10 animate-pulse rounded-3xl" />
-});
-
-const Certificates = dynamic(() => import("@/components/Certificates"), {
-  ssr: false,
-  loading: () => <div className="max-w-7xl mx-auto px-6 py-24 min-h-[300px] bg-neutral-100/20 dark:bg-zinc-900/10 animate-pulse rounded-3xl" />
-});
-
-const Contact = dynamic(() => import("@/components/Contact"), {
-  ssr: false,
-  loading: () => <div className="max-w-7xl mx-auto px-6 py-24 min-h-[400px] bg-neutral-100/20 dark:bg-zinc-900/10 animate-pulse rounded-3xl" />
-});
-
+import { ArrowUpRight } from "lucide-react";
+import ContactForm from "@/components/site/ContactForm";
+import DemoVideo from "@/components/site/DemoVideo";
+import Header from "@/components/site/Header";
+import LineUp from "@/components/site/LineUp";
+import PlayerCard from "@/components/site/PlayerCard";
+import Shootout from "@/components/site/Shootout";
+import data from "@/data/portfolioData.json";
 import { prefixAsset } from "@/utils/prefixAsset";
-import portfolioDataStatic from "@/data/portfolioData.json";
 
-const Ballpit = dynamic(() => import("@/components/Ballpit"), {
-  ssr: false,
-});
-
-interface BallpitSettings {
-  count: number;
-  countMobile: number;
-  gravity: number;
-  friction: number;
-  wallBounce: number;
-  followCursor: boolean;
-  colors: string[];
-}
-
-interface ExperienceItem {
-  company: string;
-  role: string;
-  duration: string;
-  logo: string;
-  description: string;
-  linkedin?: string;
-  website?: string;
-}
-
-interface PortfolioData {
+interface Project {
+  id: string;
   name: string;
-  titles: string[];
-  aboutHeading: string;
-  aboutParagraph: string;
-  aboutImage: string;
-  experiences: ExperienceItem[];
-  featuredProjects: unknown[];
-  secondaryProjects: unknown[];
-  certificates: unknown[];
-  ballpitDefault: BallpitSettings;
+  tagline: string;
+  description: string;
+  details: string;
+  image: string;
+  video?: string;
+  liveLink: string;
+  techStack: string[];
+  points?: string[];
+  note?: string;
+  visible?: boolean;
 }
 
-// eslint-disable-next-line @typescript-eslint/no-explicit-any
-function parseBallpitSettings(raw: any): BallpitSettings {
-  return {
-    count: raw?.count !== undefined ? raw.count : 20,
-    countMobile: raw?.countMobile || 8,
-    gravity: raw?.gravity !== undefined ? raw.gravity : 0.5,
-    friction: raw?.friction !== undefined ? raw.friction : 0.15,
-    wallBounce: raw?.wallBounce !== undefined ? raw.wallBounce : 0.95,
-    followCursor: raw?.followCursor !== undefined ? raw.followCursor : true,
-    colors: raw?.colors || ["#3b82f6", "#ef4444", "#10b981", "#f59e0b", "#8b5cf6"]
-  };
+const wrap = "mx-auto w-full max-w-7xl px-5 md:px-8";
+const section = `${wrap} py-20 md:py-28`;
+const h2 = "display mega";
+
+const projects = (data.featuredProjects as Project[]).filter((p) => p.visible !== false);
+const headliners = projects.filter((p) => p.points);
+const others = projects.filter((p) => !p.points);
+const wins = data.achievements.filter((a) => a.visible && a.won);
+const otherEvents = data.achievements.filter((a) => a.visible && !a.won);
+const certificates = data.certificates.filter((c) => c.visible);
+const issuers = [...new Set(certificates.map((c) => c.issuer))];
+const socials = data.socials.filter((s) => s.visible);
+
+// Every skill lists the projects and jobs that used it.
+const skill = (name: string) => ({
+  name,
+  projects: projects.filter((p) => p.techStack.includes(name)).map((p) => p.name),
+  jobs: data.experiences.filter((e) => `${e.role} ${e.description}`.includes(name)).map((e) => e.company),
+});
+const logo = (file: string) => prefixAsset(`/logos/technologies/${file}.svg`);
+const formation = [
+  {
+    label: "Web and mobile apps",
+    players: [
+      { ...skill("React"), what: "Web interfaces", logo: logo("react") },
+      { ...skill("Flutter"), projects: ["My Chat App"], what: "Mobile apps for Android and iOS", logo: logo("flutter") },
+      { ...skill("Next.js"), what: "Full websites and web apps", logo: logo("nextdotjs"), whiteLogo: true },
+    ],
+  },
+  {
+    label: "Automation and CRM",
+    players: [
+      { ...skill("n8n"), what: "Workflow automation", logo: logo("n8n") },
+      { ...skill("GoHighLevel"), what: "CRM pipelines and follow-ups", short: "GHL" },
+      { ...skill("Make.com"), what: "Connecting cloud apps", logo: logo("make") },
+    ],
+  },
+  {
+    label: "Servers and databases",
+    players: [
+      { ...skill("Node.js"), what: "Servers and APIs", logo: logo("nodedotjs") },
+      { ...skill("Express"), what: "APIs", logo: logo("express"), whiteLogo: true },
+      { ...skill("MongoDB"), what: "Document database", logo: logo("mongodb") },
+      { ...skill("PostgreSQL"), what: "Relational database", logo: logo("postgresql") },
+    ],
+  },
+  {
+    label: "Keeping mistakes out",
+    players: [{ ...skill("TypeScript"), what: "Catches errors before they ship", logo: logo("typescript") }],
+  },
+];
+const starters = new Set(formation.flatMap((r) => r.players.map((s) => s.name)));
+const bench = [...new Set(projects.flatMap((p) => p.techStack))].filter((n) => !starters.has(n)).map(skill);
+
+const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+
+function monthIndex(label: string) {
+  if (label === "Present") {
+    const now = new Date();
+    return now.getFullYear() * 12 + now.getMonth();
+  }
+  const [month, year] = label.split(" ");
+  return Number(year) * 12 + MONTHS.indexOf(month);
 }
 
-const fullText = "Initializing portfolio workspace...";
+const jobs = data.experiences.map((job) => {
+  const [from, to] = job.duration.split(" - ");
+  return { ...job, from, to, start: monthIndex(from), end: monthIndex(to) + 1 };
+});
+const firstMonth = Math.min(...jobs.map((j) => j.start));
+const span = Math.max(...jobs.map((j) => j.end)) - firstMonth;
+const percent = (months: number) => `${(months / span) * 100}%`;
+
+const stats = [
+  { label: "Projects", items: projects.map((p) => p.name) },
+  { label: "Roles", items: jobs.map((j) => `${j.role}, ${j.company}`) },
+  { label: "Jobs now", items: jobs.filter((j) => j.to === "Present").map((j) => `${j.role}, ${j.company}`) },
+  { label: "Wins", items: wins.map((w) => w.name) },
+  { label: "Certificates", items: certificates.map((c) => c.name) },
+  { label: "Skills", items: [...starters, ...bench.map((s) => s.name)] },
+];
+
+function ProjectMedia({ project }: { project: Project }) {
+  if (project.video) {
+    return <DemoVideo name={project.name} src={prefixAsset(project.video)} cover={prefixAsset(project.image)} />;
+  }
+  return (
+    // eslint-disable-next-line @next/next/no-img-element
+    <img
+      src={prefixAsset(project.image)}
+      alt={`${project.name} screen`}
+      width={1440}
+      height={810}
+      loading="lazy"
+      className="aspect-video w-full rounded-lg object-cover object-top"
+    />
+  );
+}
 
 export default function Home() {
-  const [settings, setSettings] = useState<BallpitSettings>(parseBallpitSettings(portfolioDataStatic.ballpitDefault));
-  const [portfolioData, setPortfolioData] = useState<PortfolioData>(portfolioDataStatic as unknown as PortfolioData);
-  const [loadingStep, setLoadingStep] = useState<'json' | 'about' | 'experiences' | 'projects' | 'ready'>('json');
-  const heroRef = useRef<HTMLElement>(null);
-
-  const [typedText, setTypedText] = useState('');
-  const [isTypingCompleted, setIsTypingCompleted] = useState(false);
-
-  // Typewriter typing animation
-  useEffect(() => {
-    if (typedText.length >= fullText.length) {
-      const completionTimer = setTimeout(() => {
-        setIsTypingCompleted(true);
-      }, 300);
-      return () => clearTimeout(completionTimer);
-    }
-
-    const typingTimer = setTimeout(() => {
-      setTypedText(fullText.slice(0, typedText.length + 1));
-    }, 45);
-
-    return () => clearTimeout(typingTimer);
-  }, [typedText]);
-
-  // Safety unlock scroll fallback timer
-  useEffect(() => {
-    const safetyTimer = setTimeout(() => {
-      setLoadingStep('ready');
-      setIsTypingCompleted(true);
-    }, 8000);
-    return () => clearTimeout(safetyTimer);
-  }, []);
-
-  // Lock/unlock body scroll based on loading state
-  useEffect(() => {
-    if (loadingStep !== 'ready' || !isTypingCompleted) {
-      document.body.style.overflow = 'hidden';
-    } else {
-      document.body.style.overflow = '';
-    }
-    return () => {
-      document.body.style.overflow = '';
-    };
-  }, [loadingStep, isTypingCompleted]);
-
-  // Load JSON configurations
-  useEffect(() => {
-    async function loadConfig() {
-      try {
-        const res = await fetch(prefixAsset("/data/portfolioData.json"));
-        // eslint-disable-next-line @typescript-eslint/no-explicit-any
-        let fetchedData: any = {};
-        if (res.ok) {
-          fetchedData = await res.json();
-        } else {
-          fetchedData = JSON.parse(JSON.stringify(portfolioDataStatic));
-        }
-
-        // Fetch custom ballpit defaults from ballpit.json overrides if present
-        try {
-          const ballpitRes = await fetch(prefixAsset("/data/profileData/ballpit.json"));
-          if (ballpitRes.ok) {
-            const ballpitData = await ballpitRes.json();
-            fetchedData.ballpitDefault = {
-              ...fetchedData.ballpitDefault,
-              ...ballpitData
-            };
-          }
-        } catch (e) {
-          console.warn("Could not load ballpit.json overrides:", e);
-        }
-
-        // Apply local storage overrides if available for portfolio content
-        const storedPortfolio = localStorage.getItem("portfolio-settings");
-        if (storedPortfolio) {
-          try {
-            const parsedPortfolio = JSON.parse(storedPortfolio);
-            setPortfolioData({
-              ...fetchedData,
-              ...parsedPortfolio,
-            });
-          } catch {
-            setPortfolioData(fetchedData);
-          }
-        } else {
-          setPortfolioData(fetchedData);
-        }
-
-        // Apply local storage overrides if available for physics parameters
-        const storedPhysics = localStorage.getItem("ballpit-settings");
-        if (storedPhysics) {
-          try {
-            const parsedPhysics = JSON.parse(storedPhysics);
-            setSettings(parseBallpitSettings({
-              ...fetchedData.ballpitDefault,
-              ...parsedPhysics,
-              count: parsedPhysics.count,
-              countMobile: parsedPhysics.countMobile
-            }));
-          } catch {
-            setSettings(parseBallpitSettings(fetchedData.ballpitDefault));
-          }
-        } else {
-          setSettings(parseBallpitSettings(fetchedData.ballpitDefault));
-        }
-      } catch (err) {
-        console.error("Error fetching dynamic configurations:", err);
-        // Fallback directly
-        const fallbackData = JSON.parse(JSON.stringify(portfolioDataStatic));
-        setPortfolioData(fallbackData);
-        setSettings(parseBallpitSettings(fallbackData.ballpitDefault));
-      }
-
-      // Transition to next loading phase after data setup
-      setTimeout(() => {
-        setLoadingStep('about');
-      }, 500);
-    }
-
-    loadConfig();
-  }, []);
-
-  // Preload optimized profile image sequentially
-  useEffect(() => {
-    if (loadingStep !== 'about') return;
-
-    const profileImgPath = portfolioData.aboutImage;
-    if (!profileImgPath) {
-      setTimeout(() => setLoadingStep('experiences'), 0);
-      return;
-    }
-
-    const img = new Image();
-    img.src = prefixAsset(profileImgPath);
-    img.onload = () => {
-      setTimeout(() => {
-        setLoadingStep('experiences');
-      }, 500);
-    };
-    img.onerror = () => {
-      console.error("Failed to preload about section image:", profileImgPath);
-      setLoadingStep('experiences');
-    };
-  }, [loadingStep, portfolioData.aboutImage]);
-
-  // Preload experiences logos sequentially
-  useEffect(() => {
-    if (loadingStep !== 'experiences') return;
-
-    const logos = (portfolioData.experiences || [])
-      .map((exp) => exp.logo)
-      .filter((logo) => logo && logo.startsWith('/'));
-
-    if (logos.length === 0) {
-      setTimeout(() => setLoadingStep('projects'), 0);
-      return;
-    }
-
-    let loadedCount = 0;
-    let failedCount = 0;
-
-    logos.forEach((logoPath) => {
-      const img = new Image();
-      img.src = prefixAsset(logoPath);
-      img.onload = () => {
-        loadedCount++;
-        if (loadedCount + failedCount === logos.length) {
-          setTimeout(() => {
-            setLoadingStep('projects');
-          }, 500);
-        }
-      };
-      img.onerror = () => {
-        failedCount++;
-        console.error("Failed to preload experience logo:", logoPath);
-        if (loadedCount + failedCount === logos.length) {
-          setTimeout(() => {
-            setLoadingStep('projects');
-          }, 500);
-        }
-      };
-    });
-  }, [loadingStep, portfolioData.experiences]);
-
-  // Preload featured project screenshots sequentially
-  useEffect(() => {
-    if (loadingStep !== 'projects') return;
-
-    const projectImages = (portfolioData.featuredProjects || [])
-      .map((proj: any) => proj.image)
-      .filter((img) => img && img.startsWith('/'));
-
-    if (projectImages.length === 0) {
-      setTimeout(() => setLoadingStep('ready'), 0);
-      return;
-    }
-
-    let loadedCount = 0;
-    let failedCount = 0;
-
-    projectImages.forEach((imgPath) => {
-      const img = new Image();
-      img.src = prefixAsset(imgPath);
-      img.onload = () => {
-        loadedCount++;
-        if (loadedCount + failedCount === projectImages.length) {
-          setTimeout(() => {
-            setLoadingStep('ready');
-          }, 500);
-        }
-      };
-      img.onerror = () => {
-        failedCount++;
-        console.error("Failed to preload project screenshot:", imgPath);
-        if (loadedCount + failedCount === projectImages.length) {
-          setTimeout(() => {
-            setLoadingStep('ready');
-          }, 500);
-        }
-      };
-    });
-  }, [loadingStep, portfolioData.featuredProjects]);
-
-  let targetProgress = 0;
-  if (loadingStep === 'json') targetProgress = 20;
-  else if (loadingStep === 'about') targetProgress = 50;
-  else if (loadingStep === 'experiences') targetProgress = 75;
-  else if (loadingStep === 'projects') targetProgress = 95;
-  else if (loadingStep === 'ready') targetProgress = 100;
-
   return (
-    <main className="w-full bg-transparent">
-      {/* Premium Minimalist Preloader Overlay */}
-      <AnimatePresence>
-        {(loadingStep !== "ready" || !isTypingCompleted) && (
-          <motion.div
-            initial={{ opacity: 1 }}
-            exit={{ opacity: 0, transition: { duration: 0.8, ease: "easeInOut" } }}
-            className="fixed inset-0 z-50 flex flex-col items-center justify-center bg-zinc-950 text-white font-mono"
-          >
-            <div className="max-w-lg w-full px-8 flex flex-col items-center">
-              {/* Floating terminal container */}
-              <div className="w-full bg-zinc-900/30 border border-zinc-800/40 rounded-2xl p-6 md:p-8 backdrop-blur-md shadow-2xl relative overflow-hidden flex flex-col gap-6.5">
-                {/* Header indicators */}
-                <div className="flex items-center justify-between border-b border-zinc-900 pb-3">
-                  <div className="flex gap-1.5">
-                    <span className="w-2 h-2 rounded-full bg-zinc-800" />
-                    <span className="w-2 h-2 rounded-full bg-zinc-800" />
-                    <span className="w-2 h-2 rounded-full bg-zinc-800" />
-                  </div>
-                  <span className="text-[9px] uppercase tracking-widest text-zinc-550">
-                    system_init.sh
-                  </span>
+    <>
+      <a href="#projects" className="sr-only z-30 bg-chalk p-4 text-night focus:not-sr-only focus:fixed focus:left-2 focus:top-2">
+        Skip to projects
+      </a>
+      <Header />
+      <main id="top">
+        <Shootout
+          targets={projects.map((p) => ({
+            id: p.id,
+            name: p.name,
+            tagline: p.tagline,
+            image: prefixAsset(`/site/target-${p.id}.webp`),
+            cover: prefixAsset(p.image),
+          }))}
+        >
+          <h1 className="display">Talha Sami</h1>
+          <p className="mt-4 text-xl font-bold leading-snug">Web, mobile and automation engineer.</p>
+          <p className="mt-2 text-lg leading-snug">Every target in that goal is something I built. Pick one and shoot.</p>
+          <div className="mt-5">
+            <a href="#contact" className="button button-red">
+              Make me an offer
+            </a>
+          </div>
+        </Shootout>
+
+        <section id="projects">
+          <div className={`${wrap} pb-14 pt-20 md:pt-28`}>
+            <h2 className={h2}>The highlights</h2>
+          </div>
+          {headliners.map((p, i) => (
+            <article key={p.id} id={p.id} className={["bg-chalk text-night", "bg-grass text-white", "bg-stand"][i % 3]}>
+              <div className={`${wrap} grid grid-cols-[minmax(0,1fr)] items-center gap-8 py-14 md:grid-cols-12 md:gap-12 md:py-24`}>
+                <div className={`md:col-span-7 ${i % 2 ? "md:order-2" : ""}`}>
+                  <ProjectMedia project={p} />
                 </div>
-
-                {/* Animated Typewriter Message */}
-                <div className="min-h-[50px] flex items-center justify-start py-2">
-                  <h1 className="text-sm md:text-base font-extrabold tracking-normal text-zinc-200 bg-gradient-to-r from-zinc-100 to-zinc-400 bg-clip-text text-transparent leading-relaxed select-none font-mono">
-                    {typedText}
-                    <span className="inline-block w-1.5 h-4 ml-1 bg-zinc-300 animate-pulse align-middle" />
-                  </h1>
-                </div>
-
-                {/* Custom Loaded Progress Animation */}
-                <div className="space-y-3 mt-2">
-                  <div className="flex items-center justify-between text-[9px] tracking-widest text-zinc-550 font-bold uppercase font-mono">
-                    <span>
-                      {loadingStep === "json" && "Fetching configuration..."}
-                      {loadingStep === "about" && "Caching media assets..."}
-                      {loadingStep === "experiences" && "Buffering work experience records..."}
-                      {loadingStep === "projects" && "Preloading case studies screenshots..."}
-                    </span>
-                    <span className="text-zinc-400">{targetProgress}%</span>
-                  </div>
-
-                  {/* Sleek linear glowing bar */}
-                  <div className="w-full bg-zinc-900/80 rounded-full h-1 overflow-hidden border border-zinc-800/20 relative">
-                    <motion.div
-                      initial={{ width: "0%" }}
-                      animate={{ width: `${targetProgress}%` }}
-                      transition={{ duration: 0.5, ease: "easeOut" }}
-                      className="h-full bg-gradient-to-r from-zinc-500 via-zinc-200 to-zinc-500 rounded-full shadow-[0_0_10px_rgba(255,255,255,0.2)]"
-                    />
-                  </div>
+                <div className="md:col-span-5">
+                  <h3 className="display text-5xl min-[380px]:text-6xl md:text-7xl">{p.name}</h3>
+                  <p className="mt-4 text-xl font-bold leading-snug">{p.tagline}</p>
+                  <p className="mt-3 text-lg leading-relaxed">{p.description}</p>
+                  <ul className="mt-4 list-disc space-y-1.5 pl-5 leading-relaxed">
+                    {p.points?.map((point) => (
+                      <li key={point}>{point}</li>
+                    ))}
+                  </ul>
+                  <p className="mt-5 font-bold">{p.techStack.join(", ")}</p>
+                  {p.note && <p className="mt-3 text-[0.9375rem]">{p.note}</p>}
+                  {p.liveLink && (
+                    <a href={p.liveLink} target="_blank" rel="noopener noreferrer" className="link mt-3 inline-flex min-h-11 items-center gap-1">
+                      Visit the site<span className="sr-only">: {p.name}</span>
+                      <ArrowUpRight className="size-5" aria-hidden />
+                    </a>
+                  )}
                 </div>
               </div>
-
-              {/* Accessibility Bypass Link */}
-              <button
-                onClick={() => setLoadingStep("ready")}
-                className="mt-8 text-[9px] text-zinc-605 hover:text-zinc-400 transition-colors uppercase tracking-[0.25em] cursor-pointer hover:underline"
+            </article>
+          ))}
+          <div className={`${wrap} grid gap-x-10 gap-y-16 py-20 md:grid-cols-2 md:py-28`}>
+            {others.map((p) => (
+              <article
+                key={p.id}
+                id={p.id}
+                className="scroll-mt-24 md:last:odd:col-span-2 md:last:odd:grid md:last:odd:grid-cols-2 md:last:odd:items-center md:last:odd:gap-10"
               >
-                Skip Intro
-              </button>
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
-
-      {/* Hero Section */}
-      <section
-        id="home"
-        ref={heroRef}
-        className="relative w-full min-h-screen overflow-hidden flex flex-col items-center justify-start pt-[20vh] md:pt-[25vh] text-center px-4"
-      >
-        {/* Ballpit Background - Restricted to the Hero Section */}
-        {(loadingStep === 'about' || loadingStep === 'experiences' || loadingStep === 'projects' || loadingStep === 'ready') && (
-          <div className="absolute inset-0 w-full h-full pointer-events-auto">
-            <Ballpit
-              count={settings.count}
-              countMobile={settings.countMobile}
-              gravity={settings.gravity}
-              friction={settings.friction}
-              wallBounce={settings.wallBounce}
-              followCursor={settings.followCursor}
-              colors={settings.colors}
-              size="parent"
-              paused={loadingStep !== 'ready' || !isTypingCompleted}
-              onLoaded={() => {}}
-            />
+                <ProjectMedia project={p} />
+                <div>
+                <h3 className="display mt-6 text-5xl">{p.name}</h3>
+                <p className="mt-2 text-lg font-bold">{p.tagline}</p>
+                <p className="mt-2 max-w-prose leading-relaxed">
+                  {p.description} {p.details}
+                </p>
+                <p className="mt-3 font-bold">{p.techStack.join(", ")}</p>
+                <a href={p.liveLink} target="_blank" rel="noopener noreferrer" className="link mt-2 inline-flex min-h-11 items-center gap-1">
+                  Visit the site<span className="sr-only">: {p.name}</span>
+                  <ArrowUpRight className="size-5" aria-hidden />
+                </a>
+                </div>
+              </article>
+            ))}
           </div>
-        )}
+        </section>
 
-        {/* Hero Section Content Overlay */}
-        <div className="relative z-10 flex flex-col items-center justify-start pointer-events-none select-none w-full">
-          {/* Name Title */}
-          <motion.h1
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.1, ease: "easeOut" }}
-            className="font-black text-5xl sm:text-7xl md:text-8xl lg:text-9xl tracking-tighter uppercase leading-none mb-6 pointer-events-auto"
-          >
-            <VariableProximity
-              label={portfolioData.name || "TALHA SAMI"}
-              className="bg-gradient-to-b from-neutral-900 to-neutral-500 dark:from-white dark:to-neutral-400 bg-clip-text text-transparent"
-              fromFontVariationSettings="'wght' 400, 'opsz' 9"
-              toFontVariationSettings="'wght' 850, 'opsz' 40"
-              containerRef={heroRef}
-              radius={200}
-              falloff="linear"
-            />
-          </motion.h1>
+        <section id="line-up" className="bg-[#111a42]">
+          <div className={section}>
+            <h2 className={h2}>The line-up</h2>
+            <p className="mt-5 max-w-[40rem] text-lg leading-relaxed">
+              My main tools in a 4-3-3. Pick a player to see what I use it for and where.
+            </p>
+            <LineUp rows={formation} bench={bench} />
+          </div>
+        </section>
 
-          {/* Titles with RotatingText */}
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 1, delay: 0.3 }}
-            className="flex flex-col sm:flex-row items-center justify-center gap-2 sm:gap-3 text-lg sm:text-2xl md:text-3xl font-mono text-neutral-500 dark:text-neutral-400 uppercase tracking-widest mb-12 max-w-3xl px-4 text-center pointer-events-auto"
-          >
-            <span className="whitespace-nowrap">I AM A</span>
-            {portfolioData.titles && portfolioData.titles.length > 0 && (
-              <RotatingText
-                texts={portfolioData.titles}
-                mainClassName="px-3 sm:px-4 py-1 sm:py-1.5 bg-neutral-900 dark:bg-white text-white dark:text-zinc-950 font-bold rounded-xl inline-flex justify-center border border-neutral-850 dark:border-neutral-200 shadow-md whitespace-nowrap"
-                staggerFrom={"last"}
-                initial={{ y: "100%", opacity: 0 }}
-                animate={{ y: 0, opacity: 1 }}
-                exit={{ y: "-120%", opacity: 0 }}
-                staggerDuration={0.025}
-                splitLevelClassName="overflow-hidden pb-0.5 sm:pb-1"
-                transition={{ type: "spring", damping: 30, stiffness: 400 }}
-                rotationInterval={2500}
-              />
-            )}
-          </motion.div>
+        <section id="career" className="bg-chalk text-night">
+          <div className={section}>
+            <h2 className={h2}>Career</h2>
+            <p className="mt-5 max-w-[40rem] text-lg leading-relaxed">
+              {jobs.length} roles in {span} months. Bars show when each one ran, and the red ones are still going.
+            </p>
+            <ol className="mt-12 space-y-12">
+              {jobs.map((job) => (
+                <li key={job.company} className="grid gap-x-10 gap-y-4 md:grid-cols-12">
+                  <div className="flex items-start gap-4 md:col-span-5">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img src={prefixAsset(job.logo)} alt="" width={64} height={64} loading="lazy" className="size-16 shrink-0 rounded-md bg-white object-contain p-1.5" />
+                    <div>
+                      <h3 className="text-xl font-bold leading-tight">{job.role}</h3>
+                      <a href={job.website || job.linkedin} target="_blank" rel="noopener noreferrer" className="link inline-block py-2 text-lg">
+                        {job.company}
+                      </a>
+                    </div>
+                  </div>
+                  <div className="md:col-span-7">
+                    <div className="bg-[#dde1ef]">
+                      <div
+                        className="job-bar"
+                        data-current={job.to === "Present"}
+                        style={{ marginLeft: percent(job.start - firstMonth), width: percent(job.end - job.start) }}
+                      />
+                    </div>
+                    <p className="mt-3 font-bold">
+                      {job.from} to {job.to === "Present" ? "present" : job.to}
+                    </p>
+                    <p className="mt-1 max-w-prose leading-relaxed">{job.description.split("\n").join(" ")}</p>
+                  </div>
+                </li>
+              ))}
+            </ol>
+          </div>
+        </section>
 
-          {/* CTA Buttons */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.4, ease: "easeOut" }}
-            className="flex flex-wrap items-center justify-center gap-4 pointer-events-auto"
-          >
-            <a
-              href="#projects"
-              className="px-8 py-3.5 rounded-2xl bg-neutral-900 dark:bg-white text-white dark:text-neutral-950 font-bold text-sm hover:scale-105 active:scale-95 transition-all duration-300 shadow-md hover:shadow-xl hover:shadow-black/10 dark:hover:shadow-white/25 border border-neutral-800 dark:border-neutral-200"
-            >
-              Explore Projects
-            </a>
-            <a
-              href="#contact"
-              className="px-8 py-3.5 rounded-2xl border border-neutral-200 dark:border-neutral-800 bg-white/40 dark:bg-black/40 backdrop-blur-md text-neutral-800 dark:text-neutral-200 font-bold text-sm hover:bg-white/80 dark:hover:bg-zinc-900/80 hover:border-neutral-400 dark:hover:border-neutral-600 hover:scale-105 active:scale-95 transition-all duration-300 shadow-sm hover:shadow-lg hover:shadow-black/5 dark:hover:shadow-white/5"
-            >
-              Get In Touch
-            </a>
-          </motion.div>
-        </div>
-      </section>
+        <section id="trophies">
+          <div className={section}>
+            <h2 className={h2}>Trophies</h2>
+            <div className="mt-12 grid gap-10 md:grid-cols-2 md:gap-12">
+              {wins.map((a) => (
+                <figure key={a.name}>
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src={prefixAsset(a.image)}
+                    alt={`Certificate: ${a.name}, ${a.issuer}`}
+                    width={900}
+                    height={640}
+                    loading="lazy"
+                    className="aspect-[7/5] w-full rounded-lg object-cover"
+                  />
+                  <figcaption className="mt-5">
+                    <span className="display block text-4xl text-gold">{a.name}</span>
+                    <span className="mt-2 block">{[a.issuer, a.year].filter(Boolean).join(", ")}</span>
+                  </figcaption>
+                </figure>
+              ))}
+            </div>
+            <div className="mt-16 grid gap-10 md:grid-cols-3 md:gap-12">
+              {issuers.map((issuer) => (
+                <div key={issuer}>
+                  <h3 className="display text-3xl">{issuer} certificates</h3>
+                  <ul className="mt-3">
+                    {certificates
+                      .filter((c) => c.issuer === issuer)
+                      .map((c) => (
+                        <li key={c.name}>
+                          <a href={c.link} target="_blank" rel="noopener noreferrer" className="link inline-block py-2">
+                            {c.name}
+                          </a>
+                        </li>
+                      ))}
+                  </ul>
+                </div>
+              ))}
+              <div>
+                <h3 className="display text-3xl">Also played in</h3>
+                <ul className="mt-3">
+                  {otherEvents.map((a) => (
+                    <li key={a.name} className="py-2">
+                      <span className="font-bold">{a.name.replace(", participant", "")}</span>
+                      <span className="block">{[a.issuer, a.year].filter(Boolean).join(", ")}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+          </div>
+        </section>
 
-      <About
-        heading={portfolioData.aboutHeading}
-        paragraph={portfolioData.aboutParagraph}
-        image={portfolioData.aboutImage}
-      />
+        <section id="about" className="bg-grass text-white">
+          <div className={`${section} grid items-center gap-12 md:grid-cols-12`}>
+            <div className="md:col-span-5">
+              <PlayerCard name={data.name} role="Web, mobile and automation" image={prefixAsset(data.aboutImage)} stats={stats} />
+            </div>
+            <div className="md:col-span-7">
+              <h2 className="display text-6xl md:text-8xl">{data.aboutHeading}</h2>
+              {data.aboutParagraph.split("\n").map((p) => (
+                <p key={p} className="mt-6 max-w-prose text-lg leading-relaxed">
+                  {p}
+                </p>
+              ))}
+            </div>
+          </div>
+        </section>
 
-      <Experience
-        experiences={portfolioData.experiences}
-      />
-
-      <TechStack />
-      <Projects />
-      <Certificates />
-      <Contact />
-    </main>
+        <section id="contact">
+          <div className={section}>
+            <h2 className={h2}>{data.contactHeading}</h2>
+            <div className="mt-12 grid gap-12 md:grid-cols-12">
+              <div className="md:col-span-5">
+                <p className="text-lg leading-relaxed">{data.contactParagraph}</p>
+                <p className="mt-6">
+                  <a href={`mailto:${data.contactEmail}`} className="link inline-block py-2 text-xl">
+                    {data.contactEmail}
+                  </a>
+                </p>
+                <ul className="mt-3 flex flex-wrap gap-x-6">
+                  {socials.map((s) => (
+                    <li key={s.name}>
+                      <a href={s.url} target="_blank" rel="noopener noreferrer" className="link inline-block py-2.5">
+                        {s.name}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+              <div className="md:col-span-7">
+                <ContactForm accessKey={data.web3formsKey} email={data.contactEmail} interests={data.contactInterests} />
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </>
   );
 }
