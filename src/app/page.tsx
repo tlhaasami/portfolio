@@ -1,5 +1,6 @@
 import CaseStudy from "@/components/site/CaseStudy";
 import ContactForm from "@/components/site/ContactForm";
+import CursorField from "@/components/site/CursorField";
 import Footer from "@/components/site/Footer";
 import GitHubActivity from "@/components/site/GitHubActivity";
 import Header from "@/components/site/Header";
@@ -41,6 +42,7 @@ export default function Home() {
       <Header />
       <main id="top">
         <section data-section="" className="panel hero">
+          <CursorField />
           <RequestRoute />
           <div className="wrap">
             <h1 className="title">
