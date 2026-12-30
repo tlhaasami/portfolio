@@ -322,15 +322,6 @@ body {
   animation: arrive 0.8s 0.12s var(--smooth) backwards;
 }
 
-/* Drawn around the mouse. */
-.cursor-field {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  pointer-events: none;
-}
-
 /* The travelling requests behind the headline. */
 .route {
   position: absolute;
@@ -386,31 +377,7 @@ body {
   border: 1.5px solid color-mix(in oklab, var(--ink), transparent 70%);
   border-radius: 1rem;
   background: var(--paper);
-  transition: box-shadow 0.35s var(--smooth);
   animation: receive infinite;
-}
-
-/* A ring spreads out as the packet arrives. */
-.stop-tile::after {
-  position: absolute;
-  width: 4rem;
-  height: 4rem;
-  border: 2px solid var(--ink);
-  border-radius: 1rem;
-  content: "";
-  opacity: 0;
-  animation: ring infinite;
-  animation-duration: inherit;
-  animation-delay: inherit;
-}
-
-/* The stop that the mouse is connected to. */
-.stop {
-  transition: translate 0.25s var(--smooth);
-}
-
-.stop[data-linked] .stop-tile {
-  box-shadow: 0 0 0 0.35rem var(--accent);
 }
 
 .stop-tile svg {
@@ -432,19 +399,6 @@ body {
 
   to {
     offset-distance: 100%;
-  }
-}
-
-@keyframes ring {
-  0% {
-    opacity: 0.5;
-    transform: none;
-  }
-
-  30%,
-  100% {
-    opacity: 0;
-    transform: scale(1.9);
   }
 }
 
@@ -482,8 +436,7 @@ body {
     font-size: 0.8125rem;
   }
 
-  .stop-tile,
-  .stop-tile::after {
+  .stop-tile {
     width: 3rem;
     height: 3rem;
     border-radius: 0.75rem;
@@ -497,8 +450,7 @@ body {
     font-size: 0;
   }
 
-  .stop-tile,
-  .stop-tile::after {
+  .stop-tile {
     width: 3rem;
     height: 3rem;
   }
@@ -750,8 +702,7 @@ body {
 
 @media (prefers-reduced-motion: reduce) {
   .route .packet,
-  .stop-tile,
-  .stop-tile::after {
+  .stop-tile {
     animation: none;
   }
 
@@ -834,6 +785,62 @@ body {
 
 .level-4 {
   fill: var(--accent);
+}
+
+/* When a visitor arrives, the weeks light up one after another and the numbers count up. */
+[data-reveal="waiting"] :is(.week, .stat) {
+  opacity: 0;
+}
+
+[data-reveal="playing"] .week {
+  animation: week-in 0.5s calc(var(--from-start) * 26ms) var(--smooth) backwards;
+}
+
+/* A bright copy of the week that fades away. (Chrome turns red when the fill itself is animated.) */
+.spark {
+  fill: var(--accent);
+  opacity: 0;
+}
+
+[data-reveal="playing"] .spark {
+  animation: glow 0.9s calc(var(--from-start) * 26ms) ease-out backwards;
+}
+
+[data-reveal="playing"] .stat {
+  animation: arrive 0.7s var(--smooth) backwards;
+}
+
+[data-reveal="playing"] .stat:nth-child(2) {
+  animation-delay: 0.1s;
+}
+
+[data-reveal="playing"] .stat:nth-child(3) {
+  animation-delay: 0.2s;
+}
+
+[data-reveal="playing"] .stat:nth-child(4) {
+  animation-delay: 0.3s;
+}
+
+/* A phone shows the newest weeks first, so the light comes from that side. */
+@media (max-width: 899px) {
+  [data-reveal="playing"] :is(.week, .spark) {
+    animation-delay: calc(var(--from-end) * 26ms);
+  }
+}
+
+@keyframes week-in {
+  from {
+    opacity: 0;
+    transform: translateY(-0.6rem);
+  }
+}
+
+@keyframes glow {
+  from,
+  45% {
+    opacity: 1;
+  }
 }
 
 /* ---------- Footer ---------- */
