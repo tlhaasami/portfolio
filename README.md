@@ -23,7 +23,7 @@ npm run build   # writes the site to out/
 
 ## Keeping it fast
 
-- The first screen is text only, so it appears at once.
+- The first screen is text with a light CSS animation behind it, so it appears at once.
 - Pictures and videos show a skeleton until they're ready.
 - Demo videos download only when someone presses play.
 - Visitors who ask for less motion or less data get still pictures.

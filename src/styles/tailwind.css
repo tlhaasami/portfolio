@@ -259,14 +259,6 @@ body {
   stroke: var(--on-accent);
 }
 
-.logo-dark .logo-tile {
-  fill: var(--on-accent);
-}
-
-.logo-dark .logo-letters {
-  stroke: var(--accent);
-}
-
 /* How far down the page you are. */
 .progress {
   position: absolute;
@@ -793,47 +785,6 @@ body {
 
 .level-4 {
   fill: var(--accent);
-}
-
-/* ---------- Footer ---------- */
-.site-footer {
-  overflow: hidden;
-  background: var(--accent);
-  color: var(--on-accent);
-}
-
-.button-dark {
-  background: var(--on-accent);
-  color: #fff;
-}
-
-.button-dark:hover {
-  background: #333;
-}
-
-.footer-link {
-  display: inline-flex;
-  min-height: 2.5rem;
-  align-items: center;
-  gap: 0.6rem;
-  text-underline-offset: 4px;
-  transition: transform 0.35s var(--smooth);
-}
-
-.footer-link:hover {
-  text-decoration: underline;
-  transform: translateX(0.25rem);
-}
-
-.footer-name {
-  margin-block: 0.12em -0.2em;
-  font-size: 20.5vw;
-  font-weight: 700;
-  letter-spacing: -0.065em;
-  line-height: 0.9;
-  text-align: center;
-  white-space: nowrap;
-  user-select: none;
 }
 
 /* ---------- Theme wipe ---------- */
