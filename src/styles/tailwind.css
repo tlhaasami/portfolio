@@ -317,7 +317,7 @@ body {
   font-size: clamp(2.9rem, min(8.6vw, 15.5vh), 8.25rem);
   line-height: 1.08;
   letter-spacing: -0.045em;
-  animation: arrive 0.8s var(--smooth) backwards;
+  animation: lift 0.8s var(--smooth) backwards;
 }
 
 .hero-foot {
@@ -950,6 +950,13 @@ body {
   from {
     transform: translateY(0.75rem);
     opacity: 0;
+  }
+}
+
+/* Moves without fading, so the headline can be read from the first moment. */
+@keyframes lift {
+  from {
+    transform: translateY(0.75rem);
   }
 }
 
