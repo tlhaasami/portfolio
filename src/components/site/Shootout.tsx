@@ -5,7 +5,7 @@ import { Check } from "lucide-react";
 import { prefixAsset } from "@/utils/prefixAsset";
 import type { Stadium } from "./stadium";
 
-interface Target {
+export interface Target {
   id: string;
   name: string;
   tagline: string;
@@ -121,7 +121,7 @@ export default function Shootout({ targets, children }: { targets: Target[]; chi
         <div role="status">
           {shown && (
             <div key={shown.id} className="scored">
-              <p className="display text-4xl text-gold">{scored.length === targets.length ? "Clean sweep!" : "Goal!"}</p>
+              <p className="display text-4xl text-red">{scored.length === targets.length ? "Clean sweep!" : "Goal!"}</p>
               <h2 className="display">{shown.name}</h2>
               <p className="mt-4 text-xl font-bold leading-snug">{shown.tagline}</p>
               <div className="mt-5 flex flex-wrap gap-3">

@@ -1,12 +1,10 @@
 {
   "name": "Talha Sami",
   "titles": [
-    "Full Stack Engineer",
-    "Automation Expert",
-    "Mobile Developer"
+    "Full-stack engineer"
   ],
   "aboutHeading": "I like the part where software meets the people using it.",
-  "aboutParagraph": "I'm a software engineer working across web, mobile and workflow automation. Much of my recent work is for businesses that want less manual admin: lead follow-up, appointment booking and reporting.\nI build the app, connect the systems behind it, and explain the trade-offs in plain language so everyone knows what is being built and why. I have also helped teach programming labs at FAST-NUCES.",
+  "aboutParagraph": "I like owning a product from the first screen to the database. Most of my work replaces a manual job: chasing leads, booking appointments, paying staff, building reports.\nI explain the trade-offs in plain language, so everyone knows what is being built and why. I also helped teach programming labs at FAST-NUCES.",
   "aboutImage": "/site/talha-sami.webp",
   "experiences": [
     {
@@ -43,7 +41,8 @@
       "logo": "/experience-logos/GPS-Logo.webp",
       "description": "Managed GoHighLevel pipelines and automated lead nurturing.\nSet up notifications and engagement tracking for the sales team.",
       "linkedin": "https://www.linkedin.com/company/gpsrenting/posts/?feedView=all",
-      "website": "https://gpsrenting.com/"
+      "website": "https://gpsrenting.com/",
+      "group": "automation"
     },
     {
       "company": "KWJA",
@@ -52,7 +51,8 @@
       "logo": "/experience-logos/KWJA-logo.webp",
       "description": "Built CRM and business automations with GoHighLevel, n8n and Make.com.\nConnected cloud apps so lead and database records stay in sync.",
       "linkedin": "https://www.linkedin.com/company/kwja-holdings/",
-      "website": ""
+      "website": "",
+      "group": "automation"
     },
     {
       "company": "Verxeon",
@@ -61,7 +61,8 @@
       "logo": "/experience-logos/verxeon.webp",
       "description": "Built GoHighLevel automations and connected external APIs.\nAdded AI-assisted steps in n8n and tested CRM triggers for reliability.",
       "linkedin": "https://www.linkedin.com/company/verxeon/posts/?feedView=all",
-      "website": "https://www.verxeon.com/"
+      "website": "https://www.verxeon.com/",
+      "group": "automation"
     },
     {
       "company": "FAST-NUCES",
@@ -82,8 +83,8 @@
     "scaleOnHover": true
   },
   "contactSubheading": "",
-  "contactHeading": "Make me an offer",
-  "contactParagraph": "A new product, a broken workflow, or a rough idea. A few sentences is enough to start.",
+  "contactHeading": "Let's talk",
+  "contactParagraph": "Hiring for a role, or have something to build? Tell me what you need and I'll reply by email.",
   "contactEmail": "tlhaasami@gmail.com",
   "contactPhone": "+923139549737",
   "socials": [
@@ -180,11 +181,12 @@
   ],
   "accentColor": "#0066FF",
   "contactInterests": [
-    "A web app",
-    "Workflow automation",
-    "AI features",
-    "A mobile app",
     "A role on your team",
+    "A web app",
+    "A website",
+    "AI features",
+    "Workflow automation",
+    "A mobile app",
     "Something else"
   ],
   "certificates": [
@@ -312,8 +314,32 @@
         "Double-entry accounts, expenses, refunds and approvals for finance",
         "Attendance, leave, payroll and training for HR"
       ],
-      "note": "An internal system, built with a teammate. The demo uses invented people and figures.",
-      "video": "/site/quick-holidays-erp.mp4"
+      "note": "I'm the main developer; a teammate also contributes. The demo uses invented people and figures.",
+      "video": "/site/quick-holidays-erp.mp4",
+      "figures": [
+        {
+          "value": "About 35",
+          "label": "people use it"
+        },
+        {
+          "value": "15 to 5",
+          "label": "database calls waiting in line to open a customer's file"
+        }
+      ],
+      "story": [
+        {
+          "title": "The problem",
+          "text": "Leads were in one app, money in another and staff in a spreadsheet."
+        },
+        {
+          "title": "What I built",
+          "text": "Sales, visa files, double-entry accounts, payroll and training on one set of records. Each role signs in to its own version."
+        },
+        {
+          "title": "The hard part",
+          "text": "Opening a customer's file ran 15 database calls one after another. I made the independent ones run together, which cut that to 5 and the load time on my test setup from 388 to 240 ms."
+        }
+      ]
     },
     {
       "name": "WhatsApp Inbox",
@@ -337,7 +363,31 @@
         "Search across every message, file and document",
         "Blur, screen protection and PIN-locked hidden chats"
       ],
-      "note": "An independent app, not made by or connected with WhatsApp. The demo uses invented chats."
+      "note": "An independent app, not made by or connected with WhatsApp. The demo uses invented chats.",
+      "figures": [
+        {
+          "value": "5",
+          "label": "WhatsApp numbers in one inbox"
+        },
+        {
+          "value": "0",
+          "label": "servers: chats are saved on your own computer"
+        }
+      ],
+      "story": [
+        {
+          "title": "The problem",
+          "text": "Running a shop, support and personal number means jumping between phones, tablets and browser tabs."
+        },
+        {
+          "title": "What I built",
+          "text": "A Windows app with every chat in one list, search across messages and files, and optional AI that drafts replies."
+        },
+        {
+          "title": "The hard part",
+          "text": "Keeping it private and fast with no server. A real PostgreSQL database runs inside the app, in a separate process so a busy inbox never makes scrolling stutter."
+        }
+      ]
     },
     {
       "name": "CrackAgents",
@@ -359,14 +409,68 @@
         "Approve or refuse a step by replying yes or no",
         "Undo the last change with one message"
       ],
-      "note": "An independent app, not made by WhatsApp or Anthropic. The demo uses invented chats."
+      "note": "An independent app, not made by WhatsApp or Anthropic. The demo uses invented chats.",
+      "figures": [
+        {
+          "value": "1",
+          "label": "message starts the work, from anywhere"
+        },
+        {
+          "value": "/undo",
+          "label": "puts the project's files back"
+        }
+      ],
+      "story": [
+        {
+          "title": "The problem",
+          "text": "Claude Code works on your laptop, but you aren't always next to it."
+        },
+        {
+          "title": "What I built",
+          "text": "You send a task to a private WhatsApp group. Claude Code does it on your laptop at home and answers in the same chat."
+        },
+        {
+          "title": "The hard part",
+          "text": "Making remote control safe. Other chats are skipped before they're even decrypted, and every approval needs its own code, so a stray \"yes\" can't approve the wrong thing."
+        }
+      ]
+    },
+    {
+      "name": "Visa website",
+      "tagline": "Schengen visa help for UK residents",
+      "description": "Visitors check if they're ready to apply, see what it costs and explore a map of all 29 Schengen countries, each with its own guide.",
+      "image": "/site/visa-site.webp",
+      "liveLink": "https://www.quickholidays.co.uk/",
+      "techStack": [
+        "Next.js",
+        "React",
+        "TypeScript",
+        "Tailwind CSS"
+      ],
+      "details": "Rebuilt with a teammate.",
+      "id": "quick-holidays"
+    },
+    {
+      "name": "Quick Escapes",
+      "tagline": "Website for an outsourcing company",
+      "description": "Rebuilt from scratch with an animated hero and a page for each audience: businesses that want a team, and people who want a job.",
+      "image": "/site/quick-escapes-site.webp",
+      "liveLink": "https://quickescapesglobal.com/",
+      "techStack": [
+        "Next.js",
+        "React",
+        "TypeScript",
+        "Tailwind CSS"
+      ],
+      "details": "",
+      "id": "quick-escapes"
     },
     {
       "name": "Agent LifeLine",
       "tagline": "Sales operations dashboard for GoHighLevel teams",
       "description": "Brings calls, messages, bookings and pipeline changes into one view, so a manager can see how each sales agent's day is going.",
       "image": "/site/agent-lifeline.webp",
-      "liveLink": "https://agent-lifeline.netlify.app/",
+      "liveLink": "",
       "techStack": [
         "React",
         "Next.js",
@@ -386,37 +490,6 @@
       "video": "/site/agent-lifeline.mp4"
     },
     {
-      "name": "Quick Escapes",
-      "tagline": "Website for a business outsourcing company",
-      "description": "A responsive MERN site presenting the company's services, industries and technology, with light and dark themes.",
-      "image": "/project-hero-sections/quick-escapes.webp",
-      "liveLink": "https://quickescapesglobal.com/",
-      "techStack": [
-        "MongoDB",
-        "Express",
-        "React",
-        "Node.js",
-        "Tailwind CSS"
-      ],
-      "details": "",
-      "id": "quick-escapes"
-    },
-    {
-      "name": "GPS Renting CRM",
-      "tagline": "Lead automation for a Seattle property manager",
-      "description": "GoHighLevel pipelines that move rental leads from first contact to follow-up, with calendar sync and team notifications.",
-      "image": "/project-hero-sections/gps-renting.webp",
-      "liveLink": "https://gpsrenting.com/",
-      "techStack": [
-        "GoHighLevel",
-        "n8n",
-        "Make.com",
-        "Zapier"
-      ],
-      "details": "The screenshot shows the client's public site. The automation runs behind it.",
-      "id": "gps-renting"
-    },
-    {
       "name": "Orafile",
       "tagline": "Digital record for dental implant patients",
       "description": "A MERN product where patients keep implant details, X-rays and medical records together.",
@@ -434,20 +507,19 @@
       "id": "orafile"
     },
     {
-      "name": "Visa website",
-      "tagline": "Schengen visa service for UK residents",
-      "description": "A MERN site for enquiries and client logins, connected to back-office CRM automation in n8n.",
-      "image": "/project-hero-sections/quick-holidays.webp",
-      "liveLink": "https://www.quickholidays.co.uk/",
+      "name": "GPS Renting CRM",
+      "tagline": "Lead automation for a Seattle property manager",
+      "description": "GoHighLevel pipelines that move rental leads from first contact to follow-up, with calendar sync and team notifications.",
+      "image": "/project-hero-sections/gps-renting.webp",
+      "liveLink": "https://gpsrenting.com/",
       "techStack": [
-        "MongoDB",
-        "Express",
-        "React",
-        "Node.js",
-        "n8n"
+        "GoHighLevel",
+        "n8n",
+        "Make.com",
+        "Zapier"
       ],
-      "details": "",
-      "id": "quick-holidays"
+      "details": "The screenshot shows the client's public site. The automation runs behind it.",
+      "id": "gps-renting"
     },
     {
       "name": "Personal Portfolio",
@@ -465,82 +537,6 @@
       "details": "Features a fully interactive typewriter loader, fullscreen auto-play video section with dark/light mode blend gradients, and an advanced custom admin settings panel to modify page contents and save to local storage.",
       "visible": false,
       "id": "personal-portfolio"
-    }
-  ],
-  "secondaryProjects": [
-    {
-      "name": "Workflow Automator Custom Nodes",
-      "description": "A collection of custom n8n and Make.com automation nodes built to interface with CRM and GHL systems.",
-      "category": "professional",
-      "image": "/data/projects/orbit_ci.png",
-      "repoLink": "https://github.com/talha-sami/n8n-custom-nodes",
-      "techStack": [
-        "TypeScript",
-        "n8n",
-        "Zapier",
-        "GHL"
-      ]
-    },
-    {
-      "name": "Ledger API Microservice",
-      "description": "A transactional double-entry ledger database microservice designed with audit logs and Redis locking.",
-      "category": "professional",
-      "image": "/data/projects/helix_streaming.png",
-      "repoLink": "https://github.com/talha-sami/ledger-microservice",
-      "techStack": [
-        "Go",
-        "PostgreSQL",
-        "Redis",
-        "Docker"
-      ]
-    },
-    {
-      "name": "Autonomous Web Scraper Bot",
-      "description": "A distributed web crawler utilizing puppeteer cluster blocks to extract and categorize listings.",
-      "category": "professional",
-      "image": "/data/projects/synapse_ai.png",
-      "repoLink": "https://github.com/talha-sami/distributed-scraper",
-      "techStack": [
-        "Node.js",
-        "Puppeteer",
-        "MongoDB"
-      ]
-    },
-    {
-      "name": "Compiler Design Lexer",
-      "description": "A custom lexical analyzer and parser generator built for a subset of C-like programming languages.",
-      "category": "university",
-      "image": "/data/projects/helix_streaming.png",
-      "repoLink": "https://github.com/talha-sami/compiler-lexer",
-      "techStack": [
-        "C++",
-        "Flex",
-        "Bison"
-      ]
-    },
-    {
-      "name": "Distributed Chat Application",
-      "description": "A peer-to-peer messaging platform designed with RSA encryption and socket handshakes.",
-      "category": "university",
-      "image": "/data/projects/quantum_pay.png",
-      "repoLink": "https://github.com/talha-sami/p2p-chat-app",
-      "techStack": [
-        "Python",
-        "Sockets",
-        "PyQt5"
-      ]
-    },
-    {
-      "name": "Database Management System Mock",
-      "description": "A university project implementing basic SQL queries, B-Tree index structures, and file buffering.",
-      "category": "university",
-      "image": "/data/projects/orbit_ci.png",
-      "repoLink": "https://github.com/talha-sami/dbms-mock",
-      "techStack": [
-        "Java",
-        "SQL",
-        "B-Tree"
-      ]
     }
   ],
   "technologies": [
@@ -1099,5 +1095,49 @@
       "#0f172a"
     ]
   },
-  "web3formsKey": "9bf58e9b-8a52-49aa-b7f8-5c0c1c03efc5"
+  "web3formsKey": "9bf58e9b-8a52-49aa-b7f8-5c0c1c03efc5",
+  "headline": "Talha Sami builds web apps, websites and AI tools.",
+  "intro": "Full-stack engineer and main developer of an ERP that about 35 people at a visa company use for sales, finance and HR.",
+  "skills": [
+    {
+      "title": "Web and mobile",
+      "items": [
+        "TypeScript",
+        "React",
+        "Next.js",
+        "Tailwind CSS",
+        "Three.js",
+        "Electron",
+        "Flutter"
+      ]
+    },
+    {
+      "title": "Servers and data",
+      "items": [
+        "Node.js",
+        "Express",
+        "PostgreSQL",
+        "Supabase",
+        "MongoDB"
+      ]
+    },
+    {
+      "title": "AI and automation",
+      "items": [
+        "Claude Code",
+        "MCP",
+        "Gemini API",
+        "n8n",
+        "Make.com",
+        "GoHighLevel"
+      ]
+    }
+  ],
+  "heroSlides": [
+    "quick-holidays-erp",
+    "quick-holidays",
+    "whatsapp-inbox",
+    "quick-escapes",
+    "crackagents"
+  ]
 }

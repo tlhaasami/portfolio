@@ -4,10 +4,9 @@ import { useEffect, useRef, useState } from "react";
 import { Menu, X } from "lucide-react";
 
 const links = [
-  { label: "Projects", href: "#projects" },
-  { label: "Line-up", href: "#line-up" },
-  { label: "Career", href: "#career" },
-  { label: "Trophies", href: "#trophies" },
+  { label: "Work", href: "#work" },
+  { label: "Websites", href: "#more-work" },
+  { label: "Experience", href: "#experience" },
   { label: "About", href: "#about" },
 ];
 
@@ -28,7 +27,7 @@ export default function Header() {
 
   return (
     <header className="sticky top-0 z-20 bg-night text-chalk">
-      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-5 md:px-8">
+      <div className="wrap flex h-16 items-center justify-between">
         <a href="#top" className="display flex h-11 items-center text-2xl">
           Talha Sami
         </a>

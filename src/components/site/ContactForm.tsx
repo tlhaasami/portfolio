@@ -64,7 +64,7 @@ export default function ContactForm({ accessKey, email, interests }: Props) {
         disabled={status === "sending"}
         className="button button-red disabled:opacity-70"
       >
-        {status === "sending" ? "Sending…" : "Send offer"}
+        {status === "sending" ? "Sending…" : "Send message"}
       </button>
       <div role="status">
         {status === "sent" && <p className="font-semibold">Message sent. I&apos;ll reply by email.</p>}

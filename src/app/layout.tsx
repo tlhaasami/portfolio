@@ -9,9 +9,9 @@ const archivo = Archivo({
 });
 
 const siteUrl = "https://tlhaasami.netlify.app";
-const title = "Talha Sami | Full-stack and automation engineer";
+const title = "Talha Sami | Full-stack engineer";
 const description =
-  "Talha Sami builds full-stack web apps and the automation behind them, using React, Next.js, Node.js, GoHighLevel and n8n.";
+  "Full-stack engineer building web apps, websites and AI tools with TypeScript, React, Next.js, Node.js and PostgreSQL.";
 
 export const metadata: Metadata = {
   title,

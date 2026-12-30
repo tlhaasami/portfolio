@@ -99,7 +99,7 @@ export default function AdminSettings() {
     experiences: portfolioDataStatic.experiences,
     certificates: portfolioDataStatic.certificates,
     featuredProjects: portfolioDataStatic.featuredProjects,
-    secondaryProjects: portfolioDataStatic.secondaryProjects,
+    secondaryProjects: [],
     achievements: portfolioDataStatic.achievements || [],
     techSettings: portfolioDataStatic.techSettings
   });
