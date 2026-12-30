@@ -6,6 +6,8 @@ export interface Project {
   tagline: string;
   description: string;
   details: string;
+  /** One line for the project wall. */
+  summary?: string;
   image: string;
   liveLink: string;
   techStack: string[];

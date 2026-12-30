@@ -440,7 +440,7 @@
       "name": "Quick Escapes",
       "tagline": "Website for an outsourcing company",
       "description": "Rebuilt from scratch with an animated hero and a page for each audience: businesses that want a team, and people who want a job.",
-      "image": "/site/quick-escapes-site.webp",
+      "image": "/site/page-quick-escapes.webp",
       "liveLink": "https://quickescapesglobal.com/",
       "techStack": [
         "Next.js",
@@ -449,13 +449,30 @@
         "Tailwind CSS"
       ],
       "details": "",
-      "id": "quick-escapes"
+      "id": "quick-escapes",
+      "summary": "Outsourcing company website, rebuilt from scratch."
+    },
+    {
+      "name": "GPS Renting CRM",
+      "tagline": "Lead automation for a Seattle property manager",
+      "description": "GoHighLevel pipelines that move rental leads from first contact to follow-up, with calendar sync and team notifications.",
+      "image": "/site/page-gps-renting.webp",
+      "liveLink": "https://gpsrenting.com/",
+      "techStack": [
+        "GoHighLevel",
+        "n8n",
+        "Make.com",
+        "Zapier"
+      ],
+      "details": "The screenshot shows the client's public site. The automation runs behind it.",
+      "id": "gps-renting",
+      "summary": "Lead automation in GoHighLevel, behind the client's own site shown here."
     },
     {
       "name": "Orafile",
       "tagline": "Digital record for dental implant patients",
       "description": "A MERN product where patients keep implant details, X-rays and medical records together.",
-      "image": "/project-hero-sections/orafile.webp",
+      "image": "/site/page-orafile.webp",
       "liveLink": "https://www.orafile.com/",
       "techStack": [
         "React",
@@ -466,13 +483,14 @@
         "WebGL"
       ],
       "details": "Includes an interactive 3D scene built with Three.js and WebGL.",
-      "id": "orafile"
+      "id": "orafile",
+      "summary": "Health records for dental implant patients, with a 3D mouth to explore."
     },
     {
       "name": "Visa website",
       "tagline": "Schengen visa help for UK residents",
       "description": "Visitors check if they're ready to apply, see what it costs and explore a map of all 29 Schengen countries, each with its own guide.",
-      "image": "/site/visa-site.webp",
+      "image": "/site/page-quick-holidays.webp",
       "liveLink": "https://www.quickholidays.co.uk/",
       "techStack": [
         "Next.js",
@@ -481,7 +499,8 @@
         "Tailwind CSS"
       ],
       "details": "Rebuilt with a teammate.",
-      "id": "quick-holidays"
+      "id": "quick-holidays",
+      "summary": "Visa help for UK residents and a map of 29 countries, rebuilt with a teammate."
     },
     {
       "name": "Agent LifeLine",
@@ -505,22 +524,8 @@
         "Ask the built-in AI assistant about the numbers"
       ],
       "note": "The demo uses sample data.",
-      "video": "/site/agent-lifeline.mp4"
-    },
-    {
-      "name": "GPS Renting CRM",
-      "tagline": "Lead automation for a Seattle property manager",
-      "description": "GoHighLevel pipelines that move rental leads from first contact to follow-up, with calendar sync and team notifications.",
-      "image": "/project-hero-sections/gps-renting.webp",
-      "liveLink": "https://gpsrenting.com/",
-      "techStack": [
-        "GoHighLevel",
-        "n8n",
-        "Make.com",
-        "Zapier"
-      ],
-      "details": "The screenshot shows the client's public site. The automation runs behind it.",
-      "id": "gps-renting"
+      "video": "/site/agent-lifeline.mp4",
+      "summary": "Sales dashboard for GoHighLevel teams. The demo uses sample data."
     },
     {
       "name": "Personal Portfolio",
@@ -1098,7 +1103,7 @@
   },
   "web3formsKey": "9bf58e9b-8a52-49aa-b7f8-5c0c1c03efc5",
   "headline": "Talha Sami builds web apps, websites and AI tools.",
-  "intro": "Full-stack engineer and main developer of an ERP that about 35 people at a visa company use for sales, finance and HR.",
+  "intro": "Full-stack engineer who designs, builds and ships complete products, from fast interfaces to dependable databases and practical AI.",
   "skills": [
     {
       "title": "Languages",

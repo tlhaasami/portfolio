@@ -3,7 +3,7 @@ import ContactForm from "@/components/site/ContactForm";
 import Footer from "@/components/site/Footer";
 import GitHubActivity from "@/components/site/GitHubActivity";
 import Header from "@/components/site/Header";
-import ProjectPicker from "@/components/site/ProjectPicker";
+import ProjectWall from "@/components/site/ProjectWall";
 import Shot from "@/components/site/Shot";
 import { Mail, Workflow } from "lucide-react";
 import { automationJobs, caseStudies, content, currentJobs, jobLink, mainJobs, otherProjects, socials, teachingJobs, wins } from "@/lib/content";
@@ -27,7 +27,7 @@ export default function Home() {
             <h1 className="title">
               {content.headline.split(new RegExp(`(${Object.keys(headlineLinks).join("|")})`)).map((words) =>
                 headlineLinks[words] ? (
-                  <a key={words} href={headlineLinks[words]} className="marker">
+                  <a key={words} href={headlineLinks[words]} className="marker" data-words={words}>
                     {words}
                   </a>
                 ) : (
@@ -57,8 +57,8 @@ export default function Home() {
 
         <section id="more-work" data-section="Websites and more" data-nav="#more-work" className="panel band">
           <div className="wrap">
-            <h2 className="title title-2 mb-6">Websites and more</h2>
-            <ProjectPicker projects={otherProjects} />
+            <h2 className="title title-2 mb-[clamp(0.75rem,2.5vh,1.75rem)]">Websites and more</h2>
+            <ProjectWall projects={otherProjects} />
           </div>
         </section>
 
