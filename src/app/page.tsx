@@ -1,9 +1,8 @@
 import CaseStudy from "@/components/site/CaseStudy";
 import ContactForm from "@/components/site/ContactForm";
 import Header from "@/components/site/Header";
-import HeroSlides from "@/components/site/HeroSlides";
 import ProjectCard from "@/components/site/ProjectCard";
-import { automationJobs, caseStudies, content, heroProjects, jobLink, mainJobs, otherProjects, socials, wins } from "@/lib/content";
+import { automationJobs, caseStudies, content, jobLink, mainJobs, otherProjects, socials, wins } from "@/lib/content";
 import { prefixAsset } from "@/utils/prefixAsset";
 
 const bands = ["bg-chalk text-night", "bg-night text-chalk"];
@@ -27,15 +26,7 @@ export default function Home() {
       <Header />
       <main id="top">
         <section className="hero">
-          <HeroSlides
-            slides={heroProjects.map((p) => ({
-              id: p.id,
-              name: p.name,
-              image: prefixAsset(`/site/hero/${p.id}.webp`),
-              small: prefixAsset(`/site/hero/${p.id}-small.webp`),
-            }))}
-          />
-          <div className="hero-copy">
+          <div className="wrap">
             <h1 className="display">{content.headline}</h1>
             <p className="mt-6 max-w-md text-xl leading-relaxed">{content.intro}</p>
             <div className="mt-7 flex flex-wrap gap-3">

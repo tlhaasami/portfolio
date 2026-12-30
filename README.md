@@ -17,10 +17,10 @@ npm run build   # writes the site to out/
 | `src/lib/content.ts` | Reads the data and gives it types |
 | `src/app/` | The page, its metadata and the 404 page |
 | `src/components/site/` | The parts of the page |
-| `public/site/` | Pictures, demo videos, and `hero/` for the first screen |
+| `public/site/` | Pictures and demo videos |
 
 ## Keeping it fast
 
-- The first screen loads one picture. The others load after the page has, one step ahead.
+- The first screen is text only, so it appears at once.
 - Demo videos download only when someone presses play.
 - Visitors who ask for less motion or less data get still pictures.

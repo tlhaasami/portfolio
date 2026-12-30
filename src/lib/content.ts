@@ -34,8 +34,6 @@ export const content = data;
 export const projects = (data.featuredProjects as Project[]).filter((p) => p.visible !== false);
 export const caseStudies = projects.filter((p) => p.story);
 export const otherProjects = projects.filter((p) => !p.story);
-/** Pictures live in public/site/hero, named after the project. */
-export const heroProjects = data.heroSlides.flatMap((id) => projects.find((p) => p.id === id) ?? []);
 export const mainJobs = jobs.filter((j) => !j.group);
 export const automationJobs = jobs.filter((j) => j.group === "automation");
 export const wins = data.achievements.filter((a) => a.visible && a.won);
