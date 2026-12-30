@@ -75,7 +75,7 @@ export default function GitHubActivity() {
                 {shapes.map(({ level, d }) => (
                   <path key={level} d={d} className={`level-${level}`} />
                 ))}
-                <path d={shapes.map(({ d }) => d).join("")} className="spark" />
+                <path d={shapes.map(({ d }) => d).join("")} className="level-4 spark" opacity="0" />
               </g>
             ))}
           </svg>
