@@ -8,20 +8,20 @@
   "aboutImage": "/site/talha-sami.webp",
   "experiences": [
     {
-      "company": "SEAL Lab",
-      "role": "AI/ML Intern",
-      "duration": "Jul 2026 - Present",
-      "logo": "/experience-logos/seal-lab.webp",
-      "description": "Build AI features and LLM integrations for the lab's software.\nAutomate internal research and development workflows, and help deploy machine learning models.",
-      "linkedin": "https://www.linkedin.com/company/software-engineering-and-automation-lab-seal/posts/?feedView=all",
-      "website": ""
+      "company": "GPS Renting",
+      "role": "Automation Expert",
+      "duration": "Jan 2026 - Jun 2026",
+      "logo": "/experience-logos/gps-renting-mark.webp",
+      "description": "Managed GoHighLevel pipelines and automated lead nurturing.\nSet up notifications and engagement tracking for the sales team.",
+      "linkedin": "https://www.linkedin.com/company/gpsrenting/posts/?feedView=all",
+      "website": "https://gpsrenting.com/"
     },
     {
       "company": "Quick Escapes",
       "role": "Full Stack Developer",
-      "duration": "Jul 2026 - Present",
+      "duration": "2026",
       "logo": "/experience-logos/quick-escapes.webp",
-      "description": "Build and maintain full-stack web applications, from interface components to databases.\nDesign the APIs that connect them to third-party services.",
+      "description": "Built and maintained full-stack web applications, from interface components to databases.\nDesigned the APIs that connect them to third-party services.",
       "linkedin": "https://www.linkedin.com/company/quickescapes/",
       "website": "https://quickescapesglobal.com/"
     },
@@ -33,16 +33,6 @@
       "description": "Run CRM automation across GoHighLevel, n8n and Make.com.\nBuilt the lead pipelines, follow-up sequences, appointment booking and client tracking dashboards.",
       "linkedin": "",
       "website": "https://www.quickholidays.co.uk/"
-    },
-    {
-      "company": "GPS Renting",
-      "role": "Automation Expert",
-      "duration": "Jan 2026 - Jun 2026",
-      "logo": "/experience-logos/gps-renting-mark.webp",
-      "description": "Managed GoHighLevel pipelines and automated lead nurturing.\nSet up notifications and engagement tracking for the sales team.",
-      "linkedin": "https://www.linkedin.com/company/gpsrenting/posts/?feedView=all",
-      "website": "https://gpsrenting.com/",
-      "group": "automation"
     },
     {
       "company": "KWJA",
@@ -63,6 +53,15 @@
       "linkedin": "https://www.linkedin.com/company/verxeon/posts/?feedView=all",
       "website": "https://www.verxeon.com/",
       "group": "automation"
+    },
+    {
+      "company": "SEAL Lab",
+      "role": "AI/ML Intern",
+      "duration": "2026",
+      "logo": "/experience-logos/seal-lab.webp",
+      "description": "Built AI features and LLM integrations for the lab's software.\nAutomated internal research and development workflows, and helped deploy machine learning models.",
+      "linkedin": "https://www.linkedin.com/company/software-engineering-and-automation-lab-seal/posts/?feedView=all",
+      "website": ""
     },
     {
       "company": "FAST-NUCES",
@@ -449,24 +448,7 @@
         "Tailwind CSS"
       ],
       "details": "",
-      "id": "quick-escapes",
-      "summary": "Outsourcing company website, rebuilt from scratch."
-    },
-    {
-      "name": "GPS Renting CRM",
-      "tagline": "Lead automation for a Seattle property manager",
-      "description": "GoHighLevel pipelines that move rental leads from first contact to follow-up, with calendar sync and team notifications.",
-      "image": "/site/page-gps-renting.webp",
-      "liveLink": "https://gpsrenting.com/",
-      "techStack": [
-        "GoHighLevel",
-        "n8n",
-        "Make.com",
-        "Zapier"
-      ],
-      "details": "The screenshot shows the client's public site. The automation runs behind it.",
-      "id": "gps-renting",
-      "summary": "Lead automation in GoHighLevel, behind the client's own site shown here."
+      "id": "quick-escapes"
     },
     {
       "name": "Orafile",
@@ -483,8 +465,22 @@
         "WebGL"
       ],
       "details": "Includes an interactive 3D scene built with Three.js and WebGL.",
-      "id": "orafile",
-      "summary": "Health records for dental implant patients, with a 3D mouth to explore."
+      "id": "orafile"
+    },
+    {
+      "name": "GPS Renting automation",
+      "tagline": "Lead automation for a Seattle property manager",
+      "description": "GoHighLevel pipelines that move rental leads from first contact to follow-up, with calendar sync and team notifications.",
+      "image": "/site/page-gps-renting.webp",
+      "liveLink": "https://gpsrenting.com/",
+      "techStack": [
+        "GoHighLevel",
+        "n8n",
+        "Make.com",
+        "Zapier"
+      ],
+      "details": "The screenshot shows the client's public site. The automation runs behind it.",
+      "id": "gps-renting"
     },
     {
       "name": "Visa website",
@@ -499,8 +495,7 @@
         "Tailwind CSS"
       ],
       "details": "Rebuilt with a teammate.",
-      "id": "quick-holidays",
-      "summary": "Visa help for UK residents and a map of 29 countries, rebuilt with a teammate."
+      "id": "quick-holidays"
     },
     {
       "name": "Agent LifeLine",
@@ -524,8 +519,7 @@
         "Ask the built-in AI assistant about the numbers"
       ],
       "note": "The demo uses sample data.",
-      "video": "/site/agent-lifeline.mp4",
-      "summary": "Sales dashboard for GoHighLevel teams. The demo uses sample data."
+      "video": "/site/agent-lifeline.mp4"
     },
     {
       "name": "Personal Portfolio",

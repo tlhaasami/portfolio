@@ -6,8 +6,6 @@ export interface Project {
   tagline: string;
   description: string;
   details: string;
-  /** One line for the project wall. */
-  summary?: string;
   image: string;
   liveLink: string;
   techStack: string[];
@@ -39,7 +37,7 @@ export const otherProjects = projects.filter((p) => !p.story);
 export const mainJobs = jobs.filter((j) => !j.group);
 export const teachingJobs = jobs.filter((j) => j.group === "teaching");
 export const automationJobs = jobs.filter((j) => j.group === "automation");
-export const currentJobs = mainJobs.filter((j) => j.duration.endsWith("Present"));
+export const currentJob = mainJobs.find((j) => j.duration.endsWith("Present"));
 export const wins = data.achievements.filter((a) => a.visible && a.won);
 export const socials = data.socials.filter((s) => s.visible);
 export const jobLink = (job: Job) => job.website || job.linkedin;

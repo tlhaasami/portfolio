@@ -10,13 +10,10 @@ export default function ProjectWall({ projects }: { projects: Project[] }) {
     <ul className="wall">
       {projects.map((p) => {
         const caption = (
-          <div className="mt-3">
-            <h3 className="flex items-center justify-between gap-3 text-xl font-semibold tracking-tight">
-              {p.name}
-              {p.liveLink && <ArrowUpRight className="wall-arrow size-6 shrink-0" aria-hidden />}
-            </h3>
-            <p className="mt-0.5 leading-snug">{p.summary}</p>
-          </div>
+          <h3 className="mt-2.5 flex items-center justify-between gap-3 text-xl font-semibold tracking-tight">
+            {p.name}
+            {p.liveLink && <ArrowUpRight className="wall-arrow size-6 shrink-0" aria-hidden />}
+          </h3>
         );
         return (
           <li key={p.id} id={p.id} className="rise">

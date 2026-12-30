@@ -4,15 +4,33 @@ import Footer from "@/components/site/Footer";
 import GitHubActivity from "@/components/site/GitHubActivity";
 import Header from "@/components/site/Header";
 import ProjectWall from "@/components/site/ProjectWall";
+import RequestRoute from "@/components/site/RequestRoute";
 import Shot from "@/components/site/Shot";
 import { Mail, Workflow } from "lucide-react";
-import { automationJobs, caseStudies, content, currentJobs, jobLink, mainJobs, otherProjects, socials, teachingJobs, wins } from "@/lib/content";
+import { automationJobs, caseStudies, content, currentJob, jobLink, mainJobs, otherProjects, socials, teachingJobs, wins, type Job } from "@/lib/content";
 import { prefixAsset } from "@/utils/prefixAsset";
 
 const bands = ["bg-soft", "band", ""];
 /** Words in the headline that lead to that kind of work. */
 const headlineLinks: Record<string, string> = { "web apps": "#work", websites: "#more-work", "AI tools": "#crackagents" };
 const row = "job rise grid grid-cols-[3.5rem_minmax(0,1fr)] gap-x-4 py-[clamp(0.6rem,1.9vh,1.1rem)] sm:grid-cols-[3.5rem_minmax(0,1fr)_auto]";
+
+function JobRow({ job }: { job: Job }) {
+  return (
+    <li className={row}>
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img src={prefixAsset(job.logo)} alt="" width={56} height={56} loading="lazy" className="job-logo row-span-2" />
+      <h3 className="text-lg font-semibold leading-snug">
+        {job.role},{" "}
+        <a href={jobLink(job)} target="_blank" rel="noopener noreferrer" className="link">
+          {job.company}
+        </a>
+      </h3>
+      <p className="col-start-2 sm:col-start-auto">{job.duration.replace(" - ", " to ")}</p>
+      <p className="col-start-2 mt-1 max-w-prose leading-relaxed sm:col-end-4">{job.description.replace("\n", " ")}</p>
+    </li>
+  );
+}
 
 export default function Home() {
   return (
@@ -23,6 +41,7 @@ export default function Home() {
       <Header />
       <main id="top">
         <section data-section="" className="panel hero">
+          <RequestRoute />
           <div className="wrap">
             <h1 className="title">
               {content.headline.split(new RegExp(`(${Object.keys(headlineLinks).join("|")})`)).map((words) =>
@@ -55,7 +74,7 @@ export default function Home() {
           ))}
         </section>
 
-        <section id="more-work" data-section="Websites and more" data-nav="#more-work" className="panel band">
+        <section id="more-work" data-section="Websites and more" data-nav="#more-work" className="panel wall-panel band">
           <div className="wrap">
             <h2 className="title title-2 mb-[clamp(0.75rem,2.5vh,1.75rem)]">Websites and more</h2>
             <ProjectWall projects={otherProjects} />
@@ -66,19 +85,8 @@ export default function Home() {
           <div className="wrap grid gap-4 md:grid-cols-12 md:gap-12">
             <h2 className="title title-2 md:col-span-4">Experience</h2>
             <ol className="divide-y divide-ink/15 md:col-span-8">
-              {mainJobs.map((job) => (
-                <li key={job.company} className={row}>
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={prefixAsset(job.logo)} alt="" width={56} height={56} loading="lazy" className="job-logo row-span-2" />
-                  <h3 className="text-lg font-semibold leading-snug">
-                    {job.role},{" "}
-                    <a href={jobLink(job)} target="_blank" rel="noopener noreferrer" className="link">
-                      {job.company}
-                    </a>
-                  </h3>
-                  <p className="col-start-2 sm:col-start-auto">{job.duration.replace(" - ", " to ")}</p>
-                  <p className="col-start-2 mt-1 max-w-prose leading-relaxed sm:col-end-4">{job.description.replace("\n", " ")}</p>
-                </li>
+              {mainJobs.slice(0, -1).map((job) => (
+                <JobRow key={job.company} job={job} />
               ))}
               <li className={row}>
                 <span className="job-logo row-span-3 grid place-items-center" aria-hidden>
@@ -101,6 +109,9 @@ export default function Home() {
                   ))}
                 </ul>
               </li>
+              {mainJobs.slice(-1).map((job) => (
+                <JobRow key={job.company} job={job} />
+              ))}
             </ol>
             {teachingJobs.map((job) => (
               <p key={job.company} className="text-sm md:col-span-8 md:col-start-5 md:-mt-8">
@@ -156,21 +167,19 @@ export default function Home() {
                   <p key={p}>{p}</p>
                 ))}
               </div>
-              <div>
-                <h3 className="font-semibold">Where I work now</h3>
-                <ul className="mt-3 grid gap-x-6 gap-y-4 border-t border-current/15 pt-5 sm:grid-cols-3">
-                  {currentJobs.map((job) => (
-                    <li key={job.company} className="flex items-center gap-3">
-                      {/* eslint-disable-next-line @next/next/no-img-element */}
-                      <img src={prefixAsset(job.logo)} alt="" width={56} height={56} loading="lazy" className="job-logo" />
-                      <p className="leading-snug">
-                        <span className="block font-semibold">{job.company}</span>
-                        {job.role}
-                      </p>
-                    </li>
-                  ))}
-                </ul>
-              </div>
+              {currentJob && (
+                <div className="flex items-center gap-5 border-t border-current/15 pt-[clamp(1.25rem,3.5vh,2rem)]">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={prefixAsset(currentJob.logo)} alt="" width={80} height={80} loading="lazy" className="job-logo job-logo-large" />
+                  <div>
+                    <h3>Where I work now</h3>
+                    <p className="title title-3 mt-1">{currentJob.company}</p>
+                    <p className="mt-1.5">
+                      {currentJob.role}, since {currentJob.duration.split(" - ")[0]}
+                    </p>
+                  </div>
+                </div>
+              )}
             </div>
           </div>
         </section>
