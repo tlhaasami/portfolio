@@ -37,7 +37,7 @@ export default function DemoVideo({ name, src, cover }: { name: string; src: str
     <button type="button" onClick={() => setPlaying(true)} className="play" aria-label={`Play the ${name} demo`}>
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img src={cover} alt="" width={1280} height={720} loading="lazy" className="aspect-video w-full object-cover" />
-      <span className="button button-red" aria-hidden>
+      <span className="button button-main" aria-hidden>
         <Play className="size-5 fill-current" />
         Watch the demo
       </span>

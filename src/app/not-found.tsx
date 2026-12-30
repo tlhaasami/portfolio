@@ -6,7 +6,7 @@ export default function NotFound() {
       <div className="wrap py-20">
         <h1 className="display mega">Page not found</h1>
         <p className="mt-5 text-lg">This page doesn&apos;t exist. The link may be old or mistyped.</p>
-        <Link href="/" className="button button-red mt-8">
+        <Link href="/" className="button button-main mt-8">
           Go to the home page
         </Link>
       </div>

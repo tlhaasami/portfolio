@@ -5,7 +5,7 @@ import ProjectCard from "@/components/site/ProjectCard";
 import { automationJobs, caseStudies, content, jobLink, mainJobs, otherProjects, socials, wins } from "@/lib/content";
 import { prefixAsset } from "@/utils/prefixAsset";
 
-const bands = ["bg-chalk text-night", "bg-night text-chalk"];
+const bands = ["bg-chalk text-burgundy", "bg-burgundy text-chalk", "bg-wine text-chalk"];
 
 function Socials() {
   return socials.map((s) => (
@@ -20,7 +20,7 @@ function Socials() {
 export default function Home() {
   return (
     <>
-      <a href="#work" className="sr-only z-30 bg-chalk p-4 text-night focus:not-sr-only focus:fixed focus:left-2 focus:top-2">
+      <a href="#work" className="sr-only z-30 bg-chalk p-4 text-burgundy focus:not-sr-only focus:fixed focus:left-2 focus:top-2">
         Skip to my work
       </a>
       <Header />
@@ -30,7 +30,7 @@ export default function Home() {
             <h1 className="display">{content.headline}</h1>
             <p className="mt-6 max-w-md text-xl leading-relaxed">{content.intro}</p>
             <div className="mt-7 flex flex-wrap gap-3">
-              <a href="#work" className="button button-red">
+              <a href="#work" className="button button-main">
                 See my work
               </a>
               <a href="#contact" className="button button-line">
@@ -57,7 +57,7 @@ export default function Home() {
           </div>
         </section>
 
-        <section id="experience" className="bg-chalk text-night">
+        <section id="experience" className="bg-chalk text-burgundy">
           <div className="wrap grid gap-16 py-20 md:grid-cols-12 md:gap-12 md:py-28">
             <div className="md:col-span-8">
               <h2 className="display mega">Experience</h2>
@@ -122,7 +122,7 @@ export default function Home() {
           </div>
         </section>
 
-        <section id="about" className="bg-stand">
+        <section id="about" className="bg-wine">
           <div className="wrap grid items-end gap-10 pt-16 md:grid-cols-12 md:gap-12 md:pt-24">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src={prefixAsset(content.aboutImage)} alt={content.name} width={900} height={900} loading="lazy" className="about-photo order-2 md:order-1 md:col-span-5" />

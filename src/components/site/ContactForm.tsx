@@ -10,7 +10,7 @@ interface Props {
 }
 
 const field =
-  "mt-2 block w-full rounded-md border-2 border-[#8089a8] bg-white px-4 py-3 text-base text-night";
+  "mt-2 block w-full rounded-md border-2 border-[#94737e] bg-white px-4 py-3 text-base text-burgundy";
 
 export default function ContactForm({ accessKey, email, interests }: Props) {
   const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">("idle");
@@ -43,7 +43,7 @@ export default function ContactForm({ accessKey, email, interests }: Props) {
   }
 
   return (
-    <form onSubmit={submit} className="space-y-5 rounded-lg bg-chalk p-6 text-night sm:p-8">
+    <form onSubmit={submit} className="space-y-5 rounded-lg bg-chalk p-6 text-burgundy sm:p-8">
       <div className="grid gap-5 sm:grid-cols-2">
         <label className="font-semibold">
           Name
@@ -62,14 +62,14 @@ export default function ContactForm({ accessKey, email, interests }: Props) {
       <button
         type="submit"
         disabled={status === "sending"}
-        className="button button-red disabled:opacity-70"
+        className="button button-main disabled:opacity-70"
       >
         {status === "sending" ? "Sending…" : "Send message"}
       </button>
       <div role="status">
         {status === "sent" && <p className="font-semibold">Message sent. I&apos;ll reply by email.</p>}
         {status === "error" && (
-          <p className="font-semibold text-[#b3161b]">
+          <p className="font-semibold text-[#9b1c40]">
             Your message didn&apos;t send. Try again, or email me at{" "}
             <a className="underline" href={`mailto:${email}`}>
               {email}

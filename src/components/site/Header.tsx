@@ -26,7 +26,7 @@ export default function Header() {
   }, [open]);
 
   return (
-    <header className="sticky top-0 z-20 bg-night text-chalk">
+    <header className="sticky top-0 z-20 bg-burgundy text-chalk">
       <div className="wrap flex h-16 items-center justify-between">
         <a href="#top" className="display flex h-11 items-center text-2xl">
           Talha Sami
@@ -37,7 +37,7 @@ export default function Header() {
               {l.label}
             </a>
           ))}
-          <a href="#contact" className="button button-red ml-3 !min-h-11">
+          <a href="#contact" className="button button-main ml-3 !min-h-11">
             Contact
           </a>
         </nav>
@@ -53,7 +53,7 @@ export default function Header() {
           {open ? <X className="size-6" aria-hidden /> : <Menu className="size-6" aria-hidden />}
         </button>
       </div>
-      <nav id="mobile-menu" aria-label="Main" hidden={!open} className="absolute inset-x-0 top-16 bg-night px-5 pb-6 shadow-2xl md:hidden">
+      <nav id="mobile-menu" aria-label="Main" hidden={!open} className="absolute inset-x-0 top-16 bg-burgundy px-5 pb-6 shadow-2xl md:hidden">
         {[...links, { label: "Contact", href: "#contact" }].map((l) => (
           <a key={l.href} href={l.href} onClick={() => setOpen(false)} className="display block py-2.5 text-4xl">
             {l.label}
