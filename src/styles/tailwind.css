@@ -2,25 +2,25 @@
 
 @custom-variant dark (&:where(.dark, .dark *));
 
-/* 60% burgundy (with wine as its lighter shade), 30% warm white, 10% pale blue for buttons and highlights. */
+/* 60% white, 30% near-black, 10% accent. To change the third colour, edit only the two --accent lines. */
 :root {
-  --background: #3b0b1c;
-  --foreground: #fbf6f4;
-  --burgundy: #3b0b1c;
-  --wine: #51152c;
-  --chalk: #fbf6f4;
-  --sky: #a9d6f2;
+  --paper: #ffffff;
+  --soft: #f4f4f4;
+  --ink: #0d0d0d;
+  --accent: #ffb703;
+  --on-accent: #0d0d0d;
+  --smooth: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 @theme inline {
-  --breakpoint-md: 900px;
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --color-burgundy: var(--burgundy);
-  --color-wine: var(--wine);
-  --color-chalk: var(--chalk);
-  --color-sky: var(--sky);
-  --font-sans: var(--font-archivo);
+  --breakpoint-md: 56.25rem;
+  --color-background: var(--paper);
+  --color-foreground: var(--ink);
+  --color-paper: var(--paper);
+  --color-soft: var(--soft);
+  --color-ink: var(--ink);
+  --color-accent: var(--accent);
+  --font-sans: var(--font-geist);
 }
 
 html {
@@ -43,43 +43,85 @@ main {
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: var(--font-archivo), Arial, sans-serif;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-geist), Arial, sans-serif;
 }
 
 :focus-visible {
-  outline: 3px solid var(--chalk);
+  outline: 3px solid currentColor;
   outline-offset: 3px;
 }
 
-/* Archivo squeezed and heavy, for headings. */
-.display {
-  font-stretch: 72%;
-  font-weight: 850;
-  line-height: 0.92;
-  letter-spacing: -0.01em;
+/* ---------- Type ---------- */
+.title {
+  font-weight: 600;
+  line-height: 1.04;
+  letter-spacing: -0.035em;
   text-wrap: balance;
 }
 
-.mega {
-  font-size: clamp(3rem, 8.4vw, 7.5rem);
+/* Sizes follow the height of the screen too, so a section still fits on a short laptop. */
+.title-1 {
+  font-size: clamp(2.6rem, min(5.4vw, 10.5vh), 5.25rem);
+  line-height: 1;
 }
 
+.title-2 {
+  font-size: clamp(2rem, min(3.6vw, 7vh), 3.25rem);
+}
+
+.title-3 {
+  font-size: clamp(1.6rem, min(2.6vw, 5vh), 2.4rem);
+}
+
+/* ---------- Layout ---------- */
+.wrap {
+  width: 100%;
+  max-width: 82rem;
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+}
+
+.panel {
+  padding-block: 3.5rem;
+}
+
+@media (min-width: 900px) {
+  .wrap {
+    padding-inline: 2rem;
+  }
+
+  /* One section fills one screen. */
+  .panel {
+    display: grid;
+    min-height: calc(100svh - 4rem);
+    align-content: center;
+    padding-block: clamp(1.5rem, 5vh, 4rem);
+  }
+}
+
+@media (min-width: 900px) and (min-height: 700px) and (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-snap-type: y proximity;
+  }
+
+  .panel {
+    scroll-snap-align: start;
+  }
+}
+
+/* ---------- Links and buttons ---------- */
 .link {
-  font-weight: 650;
+  font-weight: 500;
   text-decoration: underline;
-  text-decoration-color: var(--sky);
-  text-decoration-thickness: 3px;
-  text-underline-offset: 5px;
+  text-decoration-color: var(--accent);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+  transition: text-decoration-color 0.2s;
 }
 
-.bg-chalk .link {
-  text-decoration-color: #9b1c40;
-}
-
-.link:hover,
-.bg-chalk .link:hover {
+.link:hover {
   text-decoration-color: currentColor;
 }
 
@@ -88,125 +130,232 @@ body {
   min-height: 3rem;
   align-items: center;
   gap: 0.5rem;
-  padding-inline: 1.4rem;
-  border-radius: 0.375rem;
-  font-weight: 750;
+  padding-inline: 1.25rem;
+  border-radius: 0.5rem;
+  font-weight: 600;
   cursor: pointer;
+  transition:
+    background-color 0.25s var(--smooth),
+    color 0.25s var(--smooth),
+    transform 0.25s var(--smooth);
+}
+
+.button:active {
+  transform: scale(0.97);
 }
 
 .button-main {
-  background: var(--sky);
-  color: var(--burgundy);
+  background: var(--accent);
+  color: var(--on-accent);
 }
 
-.button-main:hover {
-  background: #cfe9f9;
-}
-
-.button-dark {
-  background: var(--burgundy);
-  color: var(--chalk);
-}
-
-.button-dark:hover {
-  background: var(--wine);
+.button-main:hover,
+.play:hover .button-main {
+  background: color-mix(in oklab, var(--accent), #fff 25%);
 }
 
 .button-line {
-  box-shadow: inset 0 0 0 2px currentColor;
+  box-shadow: inset 0 0 0 1.5px currentColor;
 }
 
 .button-line:hover {
-  text-decoration: underline;
+  background: color-mix(in oklab, currentColor, transparent 90%);
 }
 
-.wrap {
-  width: 100%;
-  max-width: 82rem;
-  margin-inline: auto;
-  padding-inline: 1.25rem;
+/* ---------- Header ---------- */
+.site-header {
+  position: sticky;
+  z-index: 20;
+  top: 0;
+  border-bottom: 1px solid rgb(13 13 13 / 0.12);
+  background: var(--paper);
+  color: var(--ink);
 }
 
-/* ---------- First screen ---------- */
-.hero {
-  padding-block: clamp(3rem, 9vw, 8rem);
+.here {
+  overflow: hidden;
+  padding-left: 0.75rem;
+  border-left: 1px solid rgb(13 13 13 / 0.3);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  animation: arrive 0.45s var(--smooth);
 }
 
-.hero h1 {
-  max-width: 11em;
-  font-size: clamp(3.4rem, 9vw, 8.5rem);
-  line-height: 0.9;
+.nav-link {
+  position: relative;
+  padding: 0.6rem 0.75rem;
+  font-weight: 500;
 }
 
-@media (min-width: 900px) {
-  .wrap {
-    padding-inline: 2rem;
+.nav-link::after {
+  position: absolute;
+  inset: auto 0.75rem 0.3rem;
+  height: 2px;
+  background: currentColor;
+  content: "";
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.4s var(--smooth);
+}
+
+.nav-link:hover::after,
+.nav-link[aria-current]::after {
+  transform: none;
+}
+
+/* How far down the page you are. */
+.progress {
+  position: absolute;
+  inset: auto 0 -2px;
+  height: 3px;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: left;
+}
+
+@supports (animation-timeline: scroll()) {
+  .progress {
+    animation: fill linear both;
+    animation-timeline: scroll(root);
   }
 }
 
-/* ---------- Projects ---------- */
-.project-shot {
+.mobile-menu:not([hidden]) {
+  position: absolute;
+  inset: 4rem 0 auto;
+  padding: 0.5rem 1.25rem 1.5rem;
+  border-bottom: 1px solid rgb(13 13 13 / 0.12);
+  background: var(--paper);
+  box-shadow: 0 1.5rem 2rem rgb(0 0 0 / 0.15);
+  animation: arrive 0.35s var(--smooth);
+}
+
+.mobile-menu a {
+  display: block;
+  padding-block: 0.65rem;
+  font-size: 1.75rem;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+}
+
+/* ---------- First screen ---------- */
+.hero-copy > * {
+  animation: arrive 0.8s var(--smooth) backwards;
+}
+
+.hero-copy > :nth-child(2) {
+  animation-delay: 0.08s;
+}
+
+.hero-copy > :nth-child(3) {
+  animation-delay: 0.16s;
+}
+
+.desk {
+  position: relative;
+  width: 100%;
+  max-width: min(42rem, 88vh);
+  margin-inline: auto;
+}
+
+.desk-stage {
+  display: block;
+  width: 100%;
+  border-radius: 1rem;
+  cursor: pointer;
+}
+
+.desk-stage svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.desk-label {
+  fill: var(--ink);
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.desk-hello {
+  fill: #fff;
+  font-size: 22px;
+  font-weight: 600;
+}
+
+.desk-pause {
+  position: absolute;
+  bottom: 6%;
+  left: 7.5%;
+  display: grid;
+  width: 2.5rem;
+  height: 2.5rem;
+  place-items: center;
+  border-radius: 0.5rem;
+  background: var(--ink);
+  color: var(--paper);
+  cursor: pointer;
+}
+
+.desk-pause:focus-visible {
+  outline-color: var(--ink);
+}
+
+.f-accent {
+  fill: var(--accent);
+}
+
+.f-soft {
+  fill: #e9e9e9;
+}
+
+.f-ink {
+  fill: var(--ink);
+}
+
+.s-accent {
+  stroke: var(--accent);
+}
+
+.s-ink {
+  stroke: var(--ink);
+}
+
+.s-grey {
+  stroke: #a6a6a6;
+}
+
+/* ---------- Pictures and videos ---------- */
+.shot {
+  position: relative;
   display: block;
   overflow: hidden;
   border-radius: 0.5rem;
-  aspect-ratio: 16 / 9;
+  background: #dedede;
 }
 
-.project-shot img {
+.shot img {
   width: 100%;
   height: 100%;
   object-fit: cover;
   object-position: top;
-  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.project-arrow {
-  color: var(--sky);
-  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+/* A quiet moving light over the empty space until the picture or video is ready. */
+.skeleton::after {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(100deg, transparent 30%, rgb(255 255 255 / 0.6) 50%, transparent 70%);
+  content: "";
+  pointer-events: none;
+  animation: shimmer 1.4s linear infinite;
 }
 
-.project:has(a:hover) .project-shot img {
-  transform: scale(1.05);
-}
-
-.project:has(a:hover) .project-arrow {
-  transform: translate(0.25rem, -0.25rem);
-}
-
-.job-logo {
-  width: 4rem;
-  height: 4rem;
-  flex-shrink: 0;
-  padding: 0.375rem;
-  border-radius: 0.375rem;
-  background: #fff;
-  object-fit: contain;
-}
-
-span.job-logo {
-  background: none;
-}
-
-.about-photo {
-  width: 100%;
-  max-width: 30rem;
-  height: auto;
-  margin-inline: auto;
-  mask-image: linear-gradient(#000 80%, transparent);
-}
-
-
-/* The light focus ring would disappear here. */
-.bg-chalk :focus-visible {
-  outline-color: var(--burgundy);
-}
-
-/* ---------- Demo videos ---------- */
 .play {
   position: relative;
   display: block;
   width: 100%;
-  overflow: hidden;
   border-radius: 0.5rem;
   cursor: pointer;
 }
@@ -215,54 +364,198 @@ span.job-logo {
   position: absolute;
   bottom: 1rem;
   left: 1rem;
-  box-shadow: 0 0.5rem 1.25rem rgb(36 5 16 / 0.45);
 }
 
-.play:hover .button {
-  background: #cfe9f9;
+.play img {
+  transition: transform 0.7s var(--smooth);
 }
 
-/* ---------- Dropdowns ---------- */
+.play:hover img {
+  transform: scale(1.03);
+}
+
+/* A picture may not be so tall that its section stops fitting. */
+@media (min-width: 900px) {
+  article .shot,
+  .picker-panel .shot {
+    max-height: 62vh;
+  }
+
+  .picker-panel .shot {
+    height: min(30rem, 48vh);
+    width: 100%;
+    aspect-ratio: auto;
+  }
+}
+
+.about-photo {
+  width: 100%;
+  max-width: 20rem;
+}
+
+/* ---------- Project list ---------- */
+.picker {
+  display: flex;
+  gap: 0.5rem;
+  overflow-x: auto;
+  margin-inline: -1.25rem;
+  padding: 0.25rem 1.25rem;
+  scrollbar-width: none;
+}
+
+.picker button {
+  min-height: 2.75rem;
+  flex-shrink: 0;
+  padding-inline: 1rem;
+  border-radius: 0.5rem;
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.4);
+  font-weight: 500;
+  text-align: left;
+  cursor: pointer;
+  transition:
+    background-color 0.3s var(--smooth),
+    color 0.3s var(--smooth),
+    padding 0.4s var(--smooth);
+}
+
+.picker button[aria-selected="true"] {
+  background: var(--paper);
+  color: var(--ink);
+}
+
+@media (min-width: 900px) {
+  .picker {
+    flex-direction: column;
+    justify-content: flex-start;
+    gap: 0;
+    overflow: visible;
+    margin-inline: 0;
+    padding: 0;
+  }
+
+  .picker button {
+    min-height: clamp(3.25rem, 9vh, 5rem);
+    padding-inline: 0;
+    border-radius: 0;
+    border-bottom: 1px solid rgb(255 255 255 / 0.25);
+    box-shadow: none;
+    font-size: clamp(1.25rem, 2vw, 1.75rem);
+    letter-spacing: -0.025em;
+  }
+
+  .picker button:hover {
+    padding-left: 0.75rem;
+  }
+
+  .picker button[aria-selected="true"] {
+    padding-left: 1rem;
+    background: var(--accent);
+    color: var(--on-accent);
+  }
+}
+
+.picker-panel:not([hidden]) {
+  animation: arrive 0.5s var(--smooth);
+}
+
+/* ---------- Experience ---------- */
+/* A taller place to tap, without moving the text. */
+.job .link {
+  padding-block: 0.6rem;
+}
+
+.job-logo {
+  width: 3rem;
+  height: 3rem;
+  object-fit: contain;
+}
+
+/* ---------- GitHub activity ---------- */
+/* On a phone the graph scrolls sideways and starts at the newest week. */
+.activity {
+  overflow-x: auto;
+  margin-top: 2rem;
+  direction: rtl;
+  scrollbar-width: none;
+}
+
+.activity svg {
+  display: block;
+  width: 100%;
+  min-width: 44rem;
+  direction: ltr;
+}
+
+.activity text {
+  fill: #c4c4c4;
+  font-size: 10.5px;
+}
+
+.level-0 {
+  fill: #262626;
+}
+
+.level-1 {
+  fill: color-mix(in oklab, var(--accent) 35%, #0d0d0d);
+}
+
+.level-2 {
+  fill: color-mix(in oklab, var(--accent) 58%, #0d0d0d);
+}
+
+.level-3 {
+  fill: color-mix(in oklab, var(--accent) 80%, #0d0d0d);
+}
+
+.level-4 {
+  fill: var(--accent);
+}
+
+/* ---------- Dropdown ---------- */
 .select {
   display: flex;
   width: 100%;
-  min-height: 3.25rem;
+  min-height: 2.9rem;
   align-items: center;
   justify-content: space-between;
   margin-top: 0.5rem;
   padding-inline: 1rem;
-  border: 2px solid #94737e;
+  border: 1px solid #767676;
   border-radius: 0.375rem;
   background: #fff;
-  color: var(--burgundy);
   cursor: pointer;
 }
 
 .select svg {
-  transition: transform 0.2s ease-out;
+  transition: transform 0.3s var(--smooth);
 }
 
 .select[aria-expanded="true"] {
-  border-color: var(--burgundy);
+  border-color: var(--ink);
+  box-shadow: 0 0 0 1px var(--ink);
 }
 
 .select[aria-expanded="true"] svg {
   transform: rotate(180deg);
 }
 
+/* White with a dark edge, so it stands apart from both the form and the black section behind it. */
 .select-list {
   position: absolute;
   z-index: 5;
   inset: calc(100% + 0.4rem) 0 auto;
-  padding: 0.4rem;
+  overflow-y: auto;
+  max-height: 21rem;
+  padding: 0.35rem;
+  border: 2px solid var(--ink);
   border-radius: 0.5rem;
-  background: var(--burgundy);
-  color: var(--chalk);
-  box-shadow: 0 1rem 2rem rgb(36 5 16 / 0.35);
+  background: #fff;
+  color: var(--ink);
+  box-shadow: 0 1rem 2.5rem rgb(0 0 0 / 0.35);
 }
 
 .select-list:not([hidden]) {
-  animation: list-in 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+  animation: arrive 0.25s var(--smooth);
 }
 
 .select-list li {
@@ -271,41 +564,62 @@ span.job-logo {
   align-items: center;
   justify-content: space-between;
   padding-inline: 0.75rem;
-  border-radius: 0.3rem;
-  font-weight: 600;
+  border-radius: 0.25rem;
   cursor: pointer;
 }
 
+.select-list li + li {
+  border-top: 1px solid #e6e6e6;
+}
+
 .select-list li[aria-selected="true"] {
-  color: var(--sky);
+  font-weight: 600;
 }
 
 .select-list li[data-active="true"] {
-  background: var(--sky);
-  color: var(--burgundy);
+  background: var(--accent);
+  color: var(--on-accent);
 }
 
-@keyframes list-in {
+/* ---------- Motion ---------- */
+@keyframes arrive {
   from {
-    transform: translateY(1rem);
+    transform: translateY(0.75rem);
     opacity: 0;
   }
 }
 
-/* Pictures grow into place as they scroll in. Browsers without this just show them. */
+@keyframes fill {
+  to {
+    transform: none;
+  }
+}
+
+@keyframes shimmer {
+  from {
+    transform: translateX(-100%);
+  }
+
+  to {
+    transform: translateX(100%);
+  }
+}
+
+/* Content rises into place as it scrolls in. Browsers without this just show it. */
 @media (prefers-reduced-motion: no-preference) {
   @supports (animation-timeline: view()) {
-    .grow-in {
-      animation: grow-in linear both;
+    .rise {
+      animation: rise ease-out both;
       animation-timeline: view();
-      animation-range: entry 0% cover 45%;
+      animation-range: entry 0% entry 90%;
     }
   }
 }
 
-@keyframes grow-in {
+@keyframes rise {
   from {
-    transform: scale(0.86);
+    transform: translateY(2.5rem);
+    opacity: 0.2;
   }
 }
 
@@ -319,5 +633,6 @@ span.job-logo {
   *::after {
     transition-duration: 0.01ms !important;
     animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
   }
 }

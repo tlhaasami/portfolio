@@ -14,6 +14,8 @@ npm run build   # writes the site to out/
 | --- | --- |
 | `src/data/portfolioData.json` | All text, projects, jobs and links. **Edit only this copy.** |
 | `public/data/` | Copies of that file, refreshed by `npm run sync` before every dev start and build |
+| `src/data/github.json` | The GitHub activity graph. Refreshed on every Netlify build, or by `npm run github` |
+| `src/lib/deskScene.ts` | How the person in the first-screen drawing moves |
 | `src/lib/content.ts` | Reads the data and gives it types |
 | `src/app/` | The page, its metadata and the 404 page |
 | `src/components/site/` | The parts of the page |
@@ -21,6 +23,11 @@ npm run build   # writes the site to out/
 
 ## Keeping it fast
 
-- The first screen is text only, so it appears at once.
+- The first-screen drawing is code, not a video, and stops when it's off the screen.
+- Pictures and videos show a skeleton until they're ready.
 - Demo videos download only when someone presses play.
 - Visitors who ask for less motion or less data get still pictures.
+
+## Colours
+
+60% white, 30% near-black, 10% accent. To change the accent, edit the two `--accent` lines at the top of `src/styles/tailwind.css`.

@@ -2,17 +2,27 @@
 
 import { useEffect, useRef, useState } from "react";
 import { Menu, X } from "lucide-react";
-
-const links = [
-  { label: "Work", href: "#work" },
-  { label: "Websites", href: "#more-work" },
-  { label: "Experience", href: "#experience" },
-  { label: "About", href: "#about" },
-];
+import { navLinks } from "@/lib/content";
 
 export default function Header() {
   const [open, setOpen] = useState(false);
+  const [here, setHere] = useState({ title: "", nav: "" });
   const menuButton = useRef<HTMLButtonElement>(null);
+
+  // Shows which section is in the middle of the screen, so its title is never lost.
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const entry = entries.find((e) => e.isIntersecting);
+        if (!entry) return;
+        const { section = "", nav = "" } = (entry.target as HTMLElement).dataset;
+        setHere({ title: section, nav });
+      },
+      { rootMargin: "-50% 0px -50% 0px" },
+    );
+    document.querySelectorAll("[data-section]").forEach((el) => observer.observe(el));
+    return () => observer.disconnect();
+  }, []);
 
   useEffect(() => {
     if (!open) return;
@@ -26,18 +36,25 @@ export default function Header() {
   }, [open]);
 
   return (
-    <header className="sticky top-0 z-20 bg-burgundy text-chalk">
-      <div className="wrap flex h-16 items-center justify-between">
-        <a href="#top" className="display flex h-11 items-center text-2xl">
-          Talha Sami
-        </a>
+    <header className="site-header">
+      <div className="wrap flex h-16 items-center justify-between gap-4">
+        <div className="flex min-w-0 items-center gap-3">
+          <a href="#top" className="flex h-11 shrink-0 items-center text-lg font-semibold tracking-tight">
+            Talha Sami
+          </a>
+          {here.title && (
+            <span key={here.title} className="here" aria-hidden>
+              {here.title}
+            </span>
+          )}
+        </div>
         <nav aria-label="Main" className="hidden items-center gap-1 md:flex">
-          {links.map((l) => (
-            <a key={l.href} href={l.href} className="rounded-md px-3 py-2.5 font-semibold hover:bg-white/10">
+          {navLinks.map((l) => (
+            <a key={l.href} href={l.href} aria-current={here.nav === l.href ? "true" : undefined} className="nav-link">
               {l.label}
             </a>
           ))}
-          <a href="#contact" className="button button-main ml-3 !min-h-11">
+          <a href="#contact" className="button button-main ml-3 !min-h-10">
             Contact
           </a>
         </nav>
@@ -48,14 +65,15 @@ export default function Header() {
           aria-expanded={open}
           aria-controls="mobile-menu"
           aria-label={open ? "Close menu" : "Open menu"}
-          className="flex size-11 cursor-pointer items-center justify-center md:hidden"
+          className="-mr-2 flex size-11 shrink-0 cursor-pointer items-center justify-center md:hidden"
         >
           {open ? <X className="size-6" aria-hidden /> : <Menu className="size-6" aria-hidden />}
         </button>
       </div>
-      <nav id="mobile-menu" aria-label="Main" hidden={!open} className="absolute inset-x-0 top-16 bg-burgundy px-5 pb-6 shadow-2xl md:hidden">
-        {[...links, { label: "Contact", href: "#contact" }].map((l) => (
-          <a key={l.href} href={l.href} onClick={() => setOpen(false)} className="display block py-2.5 text-4xl">
+      <span className="progress" aria-hidden />
+      <nav id="mobile-menu" aria-label="Main" hidden={!open} className="mobile-menu md:hidden">
+        {[...navLinks, { label: "Contact", href: "#contact" }].map((l) => (
+          <a key={l.href} href={l.href} onClick={() => setOpen(false)}>
             {l.label}
           </a>
         ))}

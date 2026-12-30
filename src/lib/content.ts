@@ -39,3 +39,10 @@ export const automationJobs = jobs.filter((j) => j.group === "automation");
 export const wins = data.achievements.filter((a) => a.visible && a.won);
 export const socials = data.socials.filter((s) => s.visible);
 export const jobLink = (job: Job) => job.website || job.linkedin;
+export const navLinks = [
+  { label: "Work", href: "#work" },
+  { label: "Websites", href: "#more-work" },
+  { label: "Experience", href: "#experience" },
+  { label: "Skills", href: "#skills" },
+  { label: "About", href: "#about" },
+];

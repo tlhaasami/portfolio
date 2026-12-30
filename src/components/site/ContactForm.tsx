@@ -10,7 +10,7 @@ interface Props {
 }
 
 const field =
-  "mt-2 block w-full rounded-md border-2 border-[#94737e] bg-white px-4 py-3 text-base text-burgundy";
+  "mt-2 block w-full rounded-md border border-[#767676] bg-white px-4 py-2.5 text-base text-ink";
 
 export default function ContactForm({ accessKey, email, interests }: Props) {
   const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">("idle");
@@ -43,21 +43,21 @@ export default function ContactForm({ accessKey, email, interests }: Props) {
   }
 
   return (
-    <form onSubmit={submit} className="space-y-5 rounded-lg bg-chalk p-6 text-burgundy sm:p-8">
+    <form onSubmit={submit} className="space-y-4 rounded-lg bg-paper p-6 text-ink sm:p-8">
       <div className="grid gap-5 sm:grid-cols-2">
-        <label className="font-semibold">
+        <label className="font-medium">
           Name
           <input name="name" required autoComplete="name" className={field} />
         </label>
-        <label className="font-semibold">
+        <label className="font-medium">
           Email
           <input name="email" type="email" required autoComplete="email" className={field} />
         </label>
       </div>
       <Select key={sends} label="What do you need?" name="interest" options={interests} placeholder="Choose one" />
-      <label className="block font-semibold">
+      <label className="block font-medium">
         Message
-        <textarea name="message" required rows={5} className={field} />
+        <textarea name="message" required rows={4} className={field} />
       </label>
       <button
         type="submit"
@@ -69,7 +69,7 @@ export default function ContactForm({ accessKey, email, interests }: Props) {
       <div role="status">
         {status === "sent" && <p className="font-semibold">Message sent. I&apos;ll reply by email.</p>}
         {status === "error" && (
-          <p className="font-semibold text-[#9b1c40]">
+          <p className="font-semibold text-[#b3261e]">
             Your message didn&apos;t send. Try again, or email me at{" "}
             <a className="underline" href={`mailto:${email}`}>
               {email}

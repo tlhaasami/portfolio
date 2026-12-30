@@ -1,12 +1,8 @@
 import type { Metadata } from "next";
-import { Archivo } from "next/font/google";
+import { Geist } from "next/font/google";
 import "../styles/tailwind.css";
 
-const archivo = Archivo({
-  variable: "--font-archivo",
-  subsets: ["latin"],
-  axes: ["wdth"],
-});
+const geist = Geist({ variable: "--font-geist", subsets: ["latin"] });
 
 const siteUrl = "https://tlhaasami.netlify.app";
 const title = "Talha Sami | Full-stack engineer";
@@ -30,7 +26,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
   return (
     <html
       lang="en"
-      className={`${archivo.variable} dark scrollbar-none antialiased`}
+      className={`${geist.variable} scrollbar-none antialiased`}
       data-scroll-behavior="smooth"
     >
       <body className="flex min-h-dvh flex-col">{children}</body>

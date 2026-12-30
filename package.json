@@ -4,9 +4,10 @@
   "private": true,
   "scripts": {
     "sync": "node scripts/sync-data.mjs",
+    "github": "node scripts/sync-github.mjs --force",
     "predev": "npm run sync",
     "dev": "next dev",
-    "prebuild": "npm run sync",
+    "prebuild": "npm run sync && node scripts/sync-github.mjs",
     "build": "next build",
     "start": "next start",
     "lint": "eslint"

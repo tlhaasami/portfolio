@@ -67,7 +67,7 @@ export default function Select({ label, name, options, placeholder }: Props) {
 
   return (
     <div ref={root} className="relative">
-      <span id={`${id}-label`} className="font-semibold">
+      <span id={`${id}-label`} className="font-medium">
         {label}
       </span>
       <button
