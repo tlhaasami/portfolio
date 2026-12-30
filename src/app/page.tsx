@@ -1,5 +1,6 @@
 import CaseStudy from "@/components/site/CaseStudy";
 import ContactForm from "@/components/site/ContactForm";
+import Footer from "@/components/site/Footer";
 import GitHubActivity from "@/components/site/GitHubActivity";
 import Header from "@/components/site/Header";
 import ProjectWall from "@/components/site/ProjectWall";
@@ -212,6 +213,7 @@ export default function Home() {
           </div>
         </section>
       </main>
+      <Footer />
     </>
   );
 }

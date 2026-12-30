@@ -787,6 +787,26 @@ body {
   fill: var(--accent);
 }
 
+/* ---------- Footer ---------- */
+.site-footer {
+  /* Without its own stop, the page snaps back to Contact and hides the name. */
+  scroll-snap-align: end;
+  overflow: hidden;
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+.footer-name {
+  margin-block: 0.12em -0.2em;
+  font-size: 20.5vw;
+  font-weight: 700;
+  letter-spacing: -0.065em;
+  line-height: 0.9;
+  text-align: center;
+  white-space: nowrap;
+  user-select: none;
+}
+
 /* ---------- Theme wipe ---------- */
 /* The old page is cut away just ahead of the new one. The accent shows through the gap as a moving edge. */
 ::view-transition-image-pair(root) {
