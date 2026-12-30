@@ -35,7 +35,9 @@ export const projects = (data.featuredProjects as Project[]).filter((p) => p.vis
 export const caseStudies = projects.filter((p) => p.story);
 export const otherProjects = projects.filter((p) => !p.story);
 export const mainJobs = jobs.filter((j) => !j.group);
+export const teachingJobs = jobs.filter((j) => j.group === "teaching");
 export const automationJobs = jobs.filter((j) => j.group === "automation");
+export const currentJobs = mainJobs.filter((j) => j.duration.endsWith("Present"));
 export const wins = data.achievements.filter((a) => a.visible && a.won);
 export const socials = data.socials.filter((s) => s.visible);
 export const jobLink = (job: Job) => job.website || job.linkedin;

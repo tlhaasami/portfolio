@@ -1,17 +1,17 @@
 import { ArrowUp } from "lucide-react";
+import Logo from "./Logo";
 import { content, navLinks, socials } from "@/lib/content";
-
-const link = "inline-flex min-h-10 items-center hover:underline underline-offset-4";
+import { prefixAsset } from "@/utils/prefixAsset";
 
 export default function Footer() {
   return (
-    <footer className="border-t border-white/20 bg-ink text-paper">
-      <div className="wrap py-12 md:py-16">
-        <div className="grid grid-cols-2 gap-10 md:grid-cols-12">
+    <footer className="site-footer">
+      <div className="wrap pt-12 md:pt-16">
+        <div className="grid grid-cols-2 gap-x-6 gap-y-10 md:grid-cols-12">
           <div className="col-span-2 md:col-span-6">
-            <p className="title title-2">{content.name}</p>
-            <p className="mt-3 max-w-sm leading-relaxed">Full-stack engineer. Web apps, websites and AI tools.</p>
-            <a href={`mailto:${content.contactEmail}`} className="link mt-2 inline-block py-2">
+            <Logo className="logo-dark size-14" />
+            <p className="title title-3 mt-5 max-w-[15em]">{content.contactHeading} about your next web app, website or AI tool.</p>
+            <a href={`mailto:${content.contactEmail}`} className="button button-dark mt-6">
               {content.contactEmail}
             </a>
           </div>
@@ -20,7 +20,7 @@ export default function Footer() {
             <ul className="mt-2">
               {[...navLinks, { label: "Contact", href: "#contact" }].map((l) => (
                 <li key={l.href}>
-                  <a href={l.href} className={link}>
+                  <a href={l.href} className="footer-link">
                     {l.label}
                   </a>
                 </li>
@@ -32,7 +32,9 @@ export default function Footer() {
             <ul className="mt-2">
               {socials.map((s) => (
                 <li key={s.name}>
-                  <a href={s.url} target="_blank" rel="noopener noreferrer" className={link}>
+                  <a href={s.url} target="_blank" rel="noopener noreferrer" className="footer-link">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img src={prefixAsset(s.logo)} alt="" width={18} height={18} loading="lazy" className="brightness-0" />
                     {s.name}
                   </a>
                 </li>
@@ -40,14 +42,17 @@ export default function Footer() {
             </ul>
           </div>
         </div>
-        <div className="mt-10 flex flex-wrap items-center justify-between gap-4 border-t border-white/20 pt-6 text-sm">
-          <p>Designed and built by Talha Sami.</p>
-          <a href="#top" className="button button-line !min-h-10">
+        <div className="mt-10 flex flex-wrap items-center justify-between gap-4 border-t border-black/30 pt-5">
+          <p>Designed and built by {content.name}.</p>
+          <a href="#top" className="footer-link font-semibold">
             Back to top
-            <ArrowUp className="size-4" aria-hidden />
+            <ArrowUp className="size-5" aria-hidden />
           </a>
         </div>
       </div>
+      <p className="footer-name" aria-hidden>
+        {content.name}
+      </p>
     </footer>
   );
 }

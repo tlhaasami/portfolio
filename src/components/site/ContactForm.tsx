@@ -10,7 +10,7 @@ interface Props {
 }
 
 const field =
-  "mt-2 block w-full rounded-md border border-[#767676] bg-white px-4 py-2.5 text-base text-ink";
+  "mt-2 block w-full rounded-md border border-field bg-paper px-4 py-2.5 text-base text-ink";
 
 export default function ContactForm({ accessKey, email, interests }: Props) {
   const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">("idle");
@@ -69,7 +69,7 @@ export default function ContactForm({ accessKey, email, interests }: Props) {
       <div role="status">
         {status === "sent" && <p className="font-semibold">Message sent. I&apos;ll reply by email.</p>}
         {status === "error" && (
-          <p className="font-semibold text-[#b3261e]">
+          <p className="font-semibold text-error">
             Your message didn&apos;t send. Try again, or email me at{" "}
             <a className="underline" href={`mailto:${email}`}>
               {email}

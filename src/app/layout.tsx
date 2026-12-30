@@ -22,14 +22,21 @@ export const metadata: Metadata = {
   twitter: { card: "summary_large_image" },
 };
 
+/** Runs before the first paint, so the page never flashes in the wrong theme. */
+const setTheme = `try{var t=localStorage.getItem("theme")}catch(e){}if(t?t==="dark":matchMedia("(prefers-color-scheme: dark)").matches)document.documentElement.classList.add("dark")`;
+
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html
       lang="en"
       className={`${geist.variable} scrollbar-none antialiased`}
       data-scroll-behavior="smooth"
+      suppressHydrationWarning
     >
-      <body className="flex min-h-dvh flex-col">{children}</body>
+      <body className="flex min-h-dvh flex-col">
+        <script dangerouslySetInnerHTML={{ __html: setTheme }} />
+        {children}
+      </body>
     </html>
   );
 }

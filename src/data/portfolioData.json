@@ -4,7 +4,7 @@
     "Full-stack engineer"
   ],
   "aboutHeading": "I like the part where software meets the people using it.",
-  "aboutParagraph": "I like owning a product from the first screen to the database. Most of my work replaces a manual job: chasing leads, booking appointments, paying staff, building reports.\nI explain the trade-offs in plain language, so everyone knows what is being built and why. I also helped teach programming labs at FAST-NUCES.",
+  "aboutParagraph": "I like owning a product from the first screen to the database. Most of my work replaces a manual job: chasing leads, booking appointments, paying staff, building reports.\nI explain the trade-offs in plain language, so everyone knows what is being built and why.",
   "aboutImage": "/site/talha-sami.webp",
   "experiences": [
     {
@@ -29,7 +29,7 @@
       "company": "Quick Holidays",
       "role": "Senior Automation Engineer",
       "duration": "Jan 2026 - Present",
-      "logo": "/experience-logos/quick-holidays-logo.webp",
+      "logo": "/experience-logos/quick-holidays-mark.webp",
       "description": "Run CRM automation across GoHighLevel, n8n and Make.com.\nBuilt the lead pipelines, follow-up sequences, appointment booking and client tracking dashboards.",
       "linkedin": "",
       "website": "https://www.quickholidays.co.uk/"
@@ -38,7 +38,7 @@
       "company": "GPS Renting",
       "role": "Automation Expert",
       "duration": "Jan 2026 - Jun 2026",
-      "logo": "/experience-logos/GPS-Logo.webp",
+      "logo": "/experience-logos/gps-renting-mark.webp",
       "description": "Managed GoHighLevel pipelines and automated lead nurturing.\nSet up notifications and engagement tracking for the sales team.",
       "linkedin": "https://www.linkedin.com/company/gpsrenting/posts/?feedView=all",
       "website": "https://gpsrenting.com/",
@@ -71,7 +71,8 @@
       "logo": "/experience-logos/fastnuislamabadofficial_logo.webp",
       "description": "Helped students with programming, debugging, object-oriented design and data structures in labs.\nPrepared coursework, graded assignments and supported evaluations.",
       "linkedin": "https://www.linkedin.com/school/fast-nuces/",
-      "website": "https://nu.edu.pk/"
+      "website": "https://nu.edu.pk/",
+      "group": "teaching"
     }
   ],
   "techSettings": {
@@ -275,7 +276,7 @@
     },
     {
       "name": "Bug Busters, winning team",
-      "issuer": "SOVENTURE, FAST-NUCES Islamabad",
+      "issuer": "SOVENTURE",
       "image": "/site/bug-busters.webp",
       "link": "",
       "visible": true,
@@ -436,21 +437,6 @@
       ]
     },
     {
-      "name": "Visa website",
-      "tagline": "Schengen visa help for UK residents",
-      "description": "Visitors check if they're ready to apply, see what it costs and explore a map of all 29 Schengen countries, each with its own guide.",
-      "image": "/site/visa-site.webp",
-      "liveLink": "https://www.quickholidays.co.uk/",
-      "techStack": [
-        "Next.js",
-        "React",
-        "TypeScript",
-        "Tailwind CSS"
-      ],
-      "details": "Rebuilt with a teammate.",
-      "id": "quick-holidays"
-    },
-    {
       "name": "Quick Escapes",
       "tagline": "Website for an outsourcing company",
       "description": "Rebuilt from scratch with an animated hero and a page for each audience: businesses that want a team, and people who want a job.",
@@ -464,6 +450,38 @@
       ],
       "details": "",
       "id": "quick-escapes"
+    },
+    {
+      "name": "Orafile",
+      "tagline": "Digital record for dental implant patients",
+      "description": "A MERN product where patients keep implant details, X-rays and medical records together.",
+      "image": "/project-hero-sections/orafile.webp",
+      "liveLink": "https://www.orafile.com/",
+      "techStack": [
+        "React",
+        "Node.js",
+        "Three.js",
+        "MongoDB",
+        "Express",
+        "WebGL"
+      ],
+      "details": "Includes an interactive 3D scene built with Three.js and WebGL.",
+      "id": "orafile"
+    },
+    {
+      "name": "Visa website",
+      "tagline": "Schengen visa help for UK residents",
+      "description": "Visitors check if they're ready to apply, see what it costs and explore a map of all 29 Schengen countries, each with its own guide.",
+      "image": "/site/visa-site.webp",
+      "liveLink": "https://www.quickholidays.co.uk/",
+      "techStack": [
+        "Next.js",
+        "React",
+        "TypeScript",
+        "Tailwind CSS"
+      ],
+      "details": "Rebuilt with a teammate.",
+      "id": "quick-holidays"
     },
     {
       "name": "Agent LifeLine",
@@ -488,23 +506,6 @@
       ],
       "note": "The demo uses sample data.",
       "video": "/site/agent-lifeline.mp4"
-    },
-    {
-      "name": "Orafile",
-      "tagline": "Digital record for dental implant patients",
-      "description": "A MERN product where patients keep implant details, X-rays and medical records together.",
-      "image": "/project-hero-sections/orafile.webp",
-      "liveLink": "https://www.orafile.com/",
-      "techStack": [
-        "React",
-        "Node.js",
-        "Three.js",
-        "MongoDB",
-        "Express",
-        "WebGL"
-      ],
-      "details": "Includes an interactive 3D scene built with Three.js and WebGL.",
-      "id": "orafile"
     },
     {
       "name": "GPS Renting CRM",
@@ -1100,12 +1101,23 @@
   "intro": "Full-stack engineer and main developer of an ERP that about 35 people at a visa company use for sales, finance and HR.",
   "skills": [
     {
-      "title": "Web and mobile",
+      "title": "Languages",
       "items": [
         "TypeScript",
+        "JavaScript",
+        "Python",
+        "C++",
+        "SQL",
+        "Dart"
+      ]
+    },
+    {
+      "title": "Web and mobile",
+      "items": [
         "React",
         "Next.js",
         "Tailwind CSS",
+        "Vite",
         "Three.js",
         "Electron",
         "Flutter"
@@ -1126,10 +1138,21 @@
       "items": [
         "Claude Code",
         "MCP",
+        "Vercel AI SDK",
         "Gemini API",
         "n8n",
         "Make.com",
+        "Zapier",
         "GoHighLevel"
+      ]
+    },
+    {
+      "title": "Testing and delivery",
+      "items": [
+        "Playwright",
+        "Docker",
+        "GitHub Actions",
+        "Git"
       ]
     }
   ]

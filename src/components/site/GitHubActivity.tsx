@@ -13,6 +13,7 @@ const days = [...github.levels].map((level, i) => {
 });
 const months = days.filter((d) => d.date.getUTCDate() === 1 && d.x < days[days.length - 1].x - STEP * 2);
 const activeDays = days.filter((d) => d.level !== "0").length;
+const longestStreak = Math.max(...github.levels.split("0").map((run) => run.length));
 const total = github.total.toLocaleString("en-GB");
 const text = (date: Date, options: Intl.DateTimeFormatOptions) => date.toLocaleDateString("en-GB", { ...options, timeZone: "UTC" });
 
@@ -24,48 +25,62 @@ const shades = ["0", "1", "2", "3", "4"].map((level) =>
     .join(""),
 );
 
+const stats = [
+  { value: total, label: "contributions in the last year" },
+  { value: github.repositories, label: "public repositories" },
+  { value: activeDays, label: "active days" },
+  { value: longestStreak, label: "days in a row, at best" },
+];
+
 export default function GitHubActivity() {
   const width = days[days.length - 1].x + STEP;
   return (
-    <div>
-      <div className="flex flex-wrap items-end justify-between gap-x-10 gap-y-4">
-        <div>
-          <h2 className="title title-3">{total} GitHub contributions in the last year</h2>
-          <p className="mt-2">
-            Active on {activeDays} days, up to {text(days[days.length - 1].date, { day: "numeric", month: "long", year: "numeric" })}.
+    <div className="grid grid-cols-[minmax(0,1fr)] items-center gap-10 md:grid-cols-12 md:gap-12">
+      <div className="md:col-span-4">
+        <h2 className="title title-2">GitHub</h2>
+        <dl className="mt-6 grid grid-cols-2 gap-x-6 gap-y-5">
+          {stats.map((s) => (
+            <div key={s.label} className="flex flex-col-reverse justify-end">
+              <dt className="mt-1 leading-snug">{s.label}</dt>
+              <dd className="title title-3">{s.value}</dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+      <div className="md:col-span-8">
+        <div className="activity" tabIndex={0} role="region" aria-label="GitHub activity graph">
+          <svg viewBox={`0 0 ${width} ${TOP + 7 * STEP}`} role="img" aria-label={`${total} contributions on ${activeDays} days in the last year`}>
+            {months.map((d) => (
+              <text key={d.x} x={d.x} y="11">
+                {text(d.date, { month: "short" })}
+              </text>
+            ))}
+            {["Mon", "Wed", "Fri"].map((day, i) => (
+              <text key={day} x="0" y={TOP + (i * 2 + 1) * STEP + 10}>
+                {day}
+              </text>
+            ))}
+            {shades.map((d, level) => (
+              <path key={level} d={d} className={`level-${level}`} />
+            ))}
+          </svg>
+        </div>
+        <div className="mt-5 flex flex-wrap items-center justify-between gap-4">
+          <a href={`https://github.com/${github.user}`} target="_blank" rel="noopener noreferrer" className="button button-line">
+            See my GitHub
+            <ArrowUpRight className="size-5" aria-hidden />
+          </a>
+          <p className="flex items-center gap-1.5 text-sm">
+            Less
+            {shades.map((_, level) => (
+              <svg key={level} width="12" height="12" aria-hidden>
+                <rect width="12" height="12" rx="2" className={`level-${level}`} />
+              </svg>
+            ))}
+            More
           </p>
         </div>
-        <a href={`https://github.com/${github.user}`} target="_blank" rel="noopener noreferrer" className="button button-line">
-          See my GitHub
-          <ArrowUpRight className="size-5" aria-hidden />
-        </a>
       </div>
-      <div className="activity" tabIndex={0} role="region" aria-label="GitHub activity graph">
-        <svg viewBox={`0 0 ${width} ${TOP + 7 * STEP}`} role="img" aria-label={`${total} contributions on ${activeDays} days in the last year`}>
-          {months.map((d) => (
-            <text key={d.x} x={d.x} y="11">
-              {text(d.date, { month: "short" })}
-            </text>
-          ))}
-          {["Mon", "Wed", "Fri"].map((day, i) => (
-            <text key={day} x="0" y={TOP + (i * 2 + 1) * STEP + 10}>
-              {day}
-            </text>
-          ))}
-          {shades.map((d, level) => (
-            <path key={level} d={d} className={`level-${level}`} />
-          ))}
-        </svg>
-      </div>
-      <p className="mt-4 flex items-center justify-end gap-1.5 text-sm">
-        Less
-        {shades.map((_, level) => (
-          <svg key={level} width="12" height="12" aria-hidden>
-            <rect width="12" height="12" rx="2" className={`level-${level}`} />
-          </svg>
-        ))}
-        More
-      </p>
     </div>
   );
 }

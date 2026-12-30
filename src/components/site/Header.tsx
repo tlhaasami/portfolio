@@ -2,6 +2,8 @@
 
 import { useEffect, useRef, useState } from "react";
 import { Menu, X } from "lucide-react";
+import Logo from "./Logo";
+import ThemeToggle from "./ThemeToggle";
 import { navLinks } from "@/lib/content";
 
 export default function Header() {
@@ -39,8 +41,9 @@ export default function Header() {
     <header className="site-header">
       <div className="wrap flex h-16 items-center justify-between gap-4">
         <div className="flex min-w-0 items-center gap-3">
-          <a href="#top" className="flex h-11 shrink-0 items-center text-lg font-semibold tracking-tight">
-            Talha Sami
+          <a href="#top" className="flex h-11 shrink-0 items-center gap-2.5 text-lg font-semibold tracking-tight">
+            <Logo className="size-8" />
+            <span className={here.title ? "sr-only md:not-sr-only" : ""}>Talha Sami</span>
           </a>
           {here.title && (
             <span key={here.title} className="here" aria-hidden>
@@ -48,16 +51,18 @@ export default function Header() {
             </span>
           )}
         </div>
-        <nav aria-label="Main" className="hidden items-center gap-1 md:flex">
+        <div className="flex shrink-0 items-center gap-1 md:gap-3">
+        <nav aria-label="Main" className="hidden items-center md:flex">
           {navLinks.map((l) => (
             <a key={l.href} href={l.href} aria-current={here.nav === l.href ? "true" : undefined} className="nav-link">
               {l.label}
             </a>
           ))}
-          <a href="#contact" className="button button-main ml-3 !min-h-10">
-            Contact
-          </a>
         </nav>
+        <ThemeToggle />
+        <a href="#contact" className="button button-main !min-h-10 !hidden md:!inline-flex">
+          Contact
+        </a>
         <button
           ref={menuButton}
           type="button"
@@ -69,6 +74,7 @@ export default function Header() {
         >
           {open ? <X className="size-6" aria-hidden /> : <Menu className="size-6" aria-hidden />}
         </button>
+        </div>
       </div>
       <span className="progress" aria-hidden />
       <nav id="mobile-menu" aria-label="Main" hidden={!open} className="mobile-menu md:hidden">
