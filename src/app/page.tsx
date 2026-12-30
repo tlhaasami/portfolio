@@ -6,6 +6,9 @@ import Header from "@/components/site/Header";
 import ProjectWall from "@/components/site/ProjectWall";
 import RequestRoute from "@/components/site/RequestRoute";
 import Shot from "@/components/site/Shot";
+import JsonLd from "@/components/site/JsonLd";
+import Link from "next/link";
+import { personData } from "@/lib/seo";
 import { Mail, Workflow } from "lucide-react";
 import { automationJobs, caseStudies, content, currentJob, jobLink, mainJobs, otherProjects, socials, teachingJobs, wins, type Job } from "@/lib/content";
 import { prefixAsset } from "@/utils/prefixAsset";
@@ -35,6 +38,7 @@ function JobRow({ job }: { job: Job }) {
 export default function Home() {
   return (
     <>
+      <JsonLd data={personData} />
       <a href="#work" className="sr-only z-30 bg-ink p-4 text-paper focus:not-sr-only focus:fixed focus:left-2 focus:top-2">
         Skip to my work
       </a>
@@ -133,6 +137,9 @@ export default function Home() {
                   </div>
                 ))}
               </dl>
+              <Link href="/services" className="link mt-3 inline-flex min-h-10 items-center">
+                What I can build for you
+              </Link>
             </div>
             <div className="md:col-span-5">
               <h2 className="title title-2">Competitions won</h2>

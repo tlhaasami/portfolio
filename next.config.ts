@@ -7,6 +7,8 @@ const repoName = process.env.GITHUB_REPOSITORY
 
 const nextConfig: NextConfig = {
   output: "export",
+  // Writes services/index.html, which every static host can serve.
+  trailingSlash: true,
   images: {
     unoptimized: true,
   },

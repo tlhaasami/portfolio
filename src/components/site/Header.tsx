@@ -6,7 +6,8 @@ import Logo from "./Logo";
 import ThemeToggle from "./ThemeToggle";
 import { navLinks } from "@/lib/content";
 
-export default function Header() {
+/** `home` is the address of the home page. Leave it out on the home page itself. */
+export default function Header({ home = "" }: { home?: string }) {
   const [open, setOpen] = useState(false);
   const [here, setHere] = useState({ title: "", nav: "" });
   const menuButton = useRef<HTMLButtonElement>(null);
@@ -41,7 +42,7 @@ export default function Header() {
     <header className="site-header">
       <div className="wrap flex h-16 items-center justify-between gap-4">
         <div className="flex min-w-0 items-center gap-3">
-          <a href="#top" className="flex h-11 shrink-0 items-center gap-2.5 text-lg font-semibold tracking-tight">
+          <a href={home || "#top"} className="flex h-11 shrink-0 items-center gap-2.5 text-lg font-semibold tracking-tight">
             <Logo className="size-8" />
             <span className={here.title ? "sr-only md:not-sr-only" : ""}>Talha Sami</span>
           </a>
@@ -54,13 +55,13 @@ export default function Header() {
         <div className="flex shrink-0 items-center gap-1 md:gap-3">
         <nav aria-label="Main" className="hidden items-center md:flex">
           {navLinks.map((l) => (
-            <a key={l.href} href={l.href} aria-current={here.nav === l.href ? "true" : undefined} className="nav-link">
+            <a key={l.href} href={home + l.href} aria-current={here.nav === l.href ? "true" : undefined} className="nav-link">
               {l.label}
             </a>
           ))}
         </nav>
         <ThemeToggle />
-        <a href="#contact" className="button button-main !min-h-10 !hidden md:!inline-flex">
+        <a href={`${home}#contact`} className="button button-main !min-h-10 !hidden md:!inline-flex">
           Contact
         </a>
         <button
@@ -79,7 +80,7 @@ export default function Header() {
       <span className="progress" aria-hidden />
       <nav id="mobile-menu" aria-label="Main" hidden={!open} className="mobile-menu md:hidden">
         {[...navLinks, { label: "Contact", href: "#contact" }].map((l) => (
-          <a key={l.href} href={l.href} onClick={() => setOpen(false)}>
+          <a key={l.href} href={home + l.href} onClick={() => setOpen(false)}>
             {l.label}
           </a>
         ))}

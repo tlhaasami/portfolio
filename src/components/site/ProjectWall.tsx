@@ -24,7 +24,7 @@ export default function ProjectWall({ projects }: { projects: Project[] }) {
               </>
             ) : (
               <a href={p.liveLink} target="_blank" rel="noopener noreferrer" className="wall-link">
-                <Shot src={prefixAsset(p.image)} width={960} height={2600} className="wall-page" />
+                <Shot src={prefixAsset(p.image)} alt={`${p.name}, full page`} width={960} height={2600} className="wall-page" />
                 {caption}
               </a>
             )}

@@ -1,3 +1,4 @@
+import Link from "next/link";
 import DemoVideo from "@/components/site/DemoVideo";
 import type { Project } from "@/lib/content";
 import { prefixAsset } from "@/utils/prefixAsset";
@@ -20,19 +21,24 @@ export default function CaseStudy({ project: p, flip, className }: { project: Pr
         </div>
         <div className={`contents md:col-span-5 md:block ${flip ? "md:order-1" : "md:order-2"}`}>
           <div className="order-1">
-            <h3 className="title title-2">{p.name}</h3>
+            <h2 className="title title-2">{p.name}</h2>
             <p className="mt-2 text-lg font-medium leading-snug">{p.tagline}</p>
           </div>
           <div className="order-3 space-y-4 md:mt-6">
             {p.story?.map((s) => (
               <div key={s.title}>
-                <h4 className="font-semibold">{s.title}</h4>
+                <h3 className="font-semibold">{s.title}</h3>
                 <p className="mt-0.5 leading-relaxed">{s.text}</p>
               </div>
             ))}
             <div className="border-t border-current/20 pt-4 text-sm leading-relaxed">
               <p className="font-semibold">{p.techStack.join(", ")}</p>
-              {p.note && <p className="mt-1">{p.note}</p>}
+              <p className="mt-1">
+                {p.note}{" "}
+                <Link href={`/work/${p.id}`} className="link">
+                  More about {p.name}
+                </Link>
+              </p>
             </div>
           </div>
         </div>

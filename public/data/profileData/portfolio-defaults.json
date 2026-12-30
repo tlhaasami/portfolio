@@ -326,7 +326,8 @@
           "title": "The hard part",
           "text": "Opening a customer's file ran 15 database calls one after another. I made the independent ones run together, which cut that to 5 and the load time on my test setup from 388 to 240 ms."
         }
-      ]
+      ],
+      "videoDate": "2026-12-30"
     },
     {
       "name": "WhatsApp Inbox",
@@ -374,7 +375,8 @@
           "title": "The hard part",
           "text": "Keeping it private and fast with no server. A real PostgreSQL database runs inside the app, in a separate process so a busy inbox never makes scrolling stutter."
         }
-      ]
+      ],
+      "videoDate": "2026-12-30"
     },
     {
       "name": "CrackAgents",
@@ -420,7 +422,8 @@
           "title": "The hard part",
           "text": "Making remote control safe. Other chats are skipped before they're even decrypted, and every approval needs its own code, so a stray \"yes\" can't approve the wrong thing."
         }
-      ]
+      ],
+      "videoDate": "2026-12-30"
     },
     {
       "name": "Quick Escapes",
@@ -528,7 +531,7 @@
   ],
   "web3formsKey": "9bf58e9b-8a52-49aa-b7f8-5c0c1c03efc5",
   "headline": "Talha Sami builds web apps, websites and AI tools.",
-  "intro": "Full-stack engineer who designs, builds and ships complete products, from fast interfaces to dependable databases and practical AI.",
+  "intro": "Full-stack engineer who designs, builds and ships complete products, from fast interfaces and dependable databases to workflow automation and practical AI.",
   "skills": [
     {
       "title": "Languages",
@@ -585,5 +588,135 @@
         "Git"
       ]
     }
-  ]
+  ],
+  "services": {
+    "heading": "What I can build for you",
+    "intro": "I'm Talha Sami, a full-stack developer. I build web apps, websites, workflow automation, AI tools and mobile apps, on my own or as part of your team.",
+    "items": [
+      {
+        "id": "web-apps",
+        "title": "Web apps",
+        "text": "I build complete web apps: the screens people use, the server behind them and the database underneath. They suit work that has outgrown spreadsheets and separate tools, such as sales, finance, payroll or customer records.",
+        "tools": [
+          "TypeScript",
+          "React",
+          "Next.js",
+          "Node.js",
+          "PostgreSQL",
+          "Supabase",
+          "MongoDB"
+        ],
+        "proof": [
+          {
+            "label": "Quick Holidays ERP",
+            "href": "/work/quick-holidays-erp",
+            "text": "runs a visa and travel company. About 35 people use it."
+          },
+          {
+            "label": "Orafile",
+            "href": "https://www.orafile.com/",
+            "text": "keeps implant details, X-rays and medical records together for dental patients."
+          }
+        ]
+      },
+      {
+        "id": "websites",
+        "title": "Websites",
+        "text": "I design and build company websites that load quickly, work on every screen and lead visitors to the next step. I can start from nothing or rebuild the site you have.",
+        "tools": [
+          "Next.js",
+          "React",
+          "TypeScript",
+          "Tailwind CSS",
+          "Three.js"
+        ],
+        "proof": [
+          {
+            "label": "Quick Escapes",
+            "href": "https://quickescapesglobal.com/",
+            "text": "was rebuilt from scratch, with a page for each audience."
+          },
+          {
+            "label": "Quick Holidays",
+            "href": "https://www.quickholidays.co.uk/",
+            "text": "has a guide for each of the 29 Schengen countries. I rebuilt it with a teammate."
+          }
+        ]
+      },
+      {
+        "id": "workflow-automation",
+        "title": "Workflow automation",
+        "text": "I connect the tools a business already uses, so leads, bookings and follow-ups move without anyone copying data by hand. Most of this work is in GoHighLevel, n8n, Make.com and Zapier.",
+        "tools": [
+          "GoHighLevel",
+          "n8n",
+          "Make.com",
+          "Zapier",
+          "APIs"
+        ],
+        "proof": [
+          {
+            "label": "GPS Renting",
+            "href": "https://gpsrenting.com/",
+            "text": "has pipelines that move rental leads from first contact to follow-up, with calendar sync and team notifications."
+          },
+          {
+            "label": "Quick Holidays",
+            "href": "https://www.quickholidays.co.uk/",
+            "text": "is where I run CRM automation today: lead pipelines, follow-up sequences and appointment booking."
+          }
+        ]
+      },
+      {
+        "id": "ai-tools",
+        "title": "AI tools",
+        "text": "I add AI where it saves a person time, such as drafting replies, answering questions about your own data or carrying out a task. People stay in control of anything important.",
+        "tools": [
+          "Claude Code",
+          "MCP",
+          "Vercel AI SDK",
+          "Gemini API",
+          "Python"
+        ],
+        "proof": [
+          {
+            "label": "CrackAgents",
+            "href": "/work/crackagents",
+            "text": "lets you run Claude Code on your laptop from a WhatsApp group."
+          },
+          {
+            "label": "WhatsApp Inbox",
+            "href": "/work/whatsapp-inbox",
+            "text": "suggests replies and answers questions with links to the messages it used."
+          }
+        ]
+      },
+      {
+        "id": "mobile-apps",
+        "title": "Mobile apps",
+        "text": "I build mobile apps with Flutter, so one set of code runs on both Android and iPhone. I can also build the server and database that the app depends on.",
+        "tools": [
+          "Flutter",
+          "Dart",
+          "Node.js",
+          "PostgreSQL"
+        ],
+        "proof": []
+      }
+    ],
+    "questions": [
+      {
+        "question": "Are you open to a full-time role or a project?",
+        "answer": "Both. Use the contact form to tell me about the role, or what you want built, and I'll reply by email."
+      },
+      {
+        "question": "Can you work on a system we already have?",
+        "answer": "Yes. Much of my work joins existing tools together or replaces one slow manual step, instead of starting again."
+      },
+      {
+        "question": "Can one person handle the design, the code and the database?",
+        "answer": "Yes. I'm the main developer of the Quick Holidays ERP, which covers sales, visa files, accounts and payroll on one shared database. I also work well with a team."
+      }
+    ]
+  }
 }

@@ -15,9 +15,9 @@ npm run build   # writes the site to out/
 | `src/data/portfolioData.json` | All text, projects, jobs and links. **Edit only this copy.** |
 | `public/data/` | Copies of that file, refreshed by `npm run sync` before every dev start and build |
 | `src/data/github.json` | The GitHub activity graph. Refreshed on every Netlify build, or by `npm run github` |
-
 | `src/lib/content.ts` | Reads the data and gives it types |
-| `src/app/` | The page, its metadata and the 404 page |
+| `src/app/` | The home page, `/services`, a page per case study, the sitemap, robots.txt and llms.txt |
+| `src/lib/seo.ts` | Titles, descriptions and structured data for search engines |
 | `src/components/site/` | The parts of the page |
 | `public/site/` | Pictures and demo videos |
 

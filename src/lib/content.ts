@@ -13,7 +13,10 @@ export interface Project {
   video?: string;
   figures?: { value: string; label: string }[];
   story?: { title: string; text: string }[];
+  points?: string[];
   note?: string;
+  /** When the demo was published. */
+  videoDate?: string;
   visible?: boolean;
 }
 
@@ -38,6 +41,7 @@ export const mainJobs = jobs.filter((j) => !j.group);
 export const teachingJobs = jobs.filter((j) => j.group === "teaching");
 export const automationJobs = jobs.filter((j) => j.group === "automation");
 export const currentJob = mainJobs.find((j) => j.duration.endsWith("Present"));
+export const services = data.services;
 export const wins = data.achievements.filter((a) => a.visible && a.won);
 export const socials = data.socials.filter((s) => s.visible);
 export const jobLink = (job: Job) => job.website || job.linkedin;

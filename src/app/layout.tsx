@@ -1,25 +1,13 @@
 import type { Metadata } from "next";
 import { Geist } from "next/font/google";
+import { pageMeta, siteDescription, siteTitle, siteUrl } from "@/lib/seo";
 import "../styles/tailwind.css";
 
 const geist = Geist({ variable: "--font-geist", subsets: ["latin"] });
 
-const siteUrl = "https://tlhaasami.netlify.app";
-const title = "Talha Sami | Full-stack engineer";
-const description =
-  "Full-stack engineer building web apps, websites and AI tools with TypeScript, React, Next.js, Node.js and PostgreSQL.";
-
 export const metadata: Metadata = {
-  title,
-  description,
-  openGraph: {
-    title,
-    description,
-    url: siteUrl,
-    type: "website",
-    images: [{ url: `${siteUrl}/site/og.jpg`, width: 1200, height: 630, alt: "Talha Sami" }],
-  },
-  twitter: { card: "summary_large_image" },
+  metadataBase: new URL(siteUrl),
+  ...pageMeta({ title: siteTitle, description: siteDescription, path: "/" }),
 };
 
 /** Runs before the first paint, so the page never flashes in the wrong theme. */
