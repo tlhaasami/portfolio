@@ -55,7 +55,7 @@ export default function HeroSlides({ slides }: { slides: Slide[] }) {
         ))}
       </div>
       <div className="hero-nav" data-playing={playing}>
-        <a href={`#${slides[index].id}`} className="link">
+        <a href={`#${slides[index].id}`} className="link py-2.5">
           {slides[index].name}
         </a>
         <div className="flex items-center">

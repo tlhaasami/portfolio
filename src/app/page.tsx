@@ -2,9 +2,8 @@ import CaseStudy from "@/components/site/CaseStudy";
 import ContactForm from "@/components/site/ContactForm";
 import Header from "@/components/site/Header";
 import HeroSlides from "@/components/site/HeroSlides";
-import PenaltyGame from "@/components/site/PenaltyGame";
 import ProjectCard from "@/components/site/ProjectCard";
-import { automationJobs, caseStudies, content, heroProjects, jobLink, mainJobs, otherProjects, projects, socials, wins } from "@/lib/content";
+import { automationJobs, caseStudies, content, heroProjects, jobLink, mainJobs, otherProjects, socials, wins } from "@/lib/content";
 import { prefixAsset } from "@/utils/prefixAsset";
 
 const bands = ["bg-chalk text-night", "bg-night text-chalk"];
@@ -166,17 +165,6 @@ export default function Home() {
             </div>
           </div>
         </section>
-
-        <PenaltyGame
-          cover={prefixAsset("/site/stadium.webp")}
-          targets={projects.map((p) => ({
-            id: p.id,
-            name: p.name,
-            tagline: p.tagline,
-            image: prefixAsset(`/site/target-${p.id}.webp`),
-            cover: prefixAsset(p.image),
-          }))}
-        />
       </main>
     </>
   );

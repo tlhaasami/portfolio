@@ -23,5 +23,4 @@ npm run build   # writes the site to out/
 
 - The first screen loads one picture. The others load after the page has, one step ahead.
 - Demo videos download only when someone presses play.
-- The 3D game and Three.js download only when someone presses Play.
 - Visitors who ask for less motion or less data get still pictures.
