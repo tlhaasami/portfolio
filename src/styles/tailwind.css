@@ -308,6 +308,7 @@ body {
   cursor: pointer;
 }
 
+/* Turns once when you point at the logo. */
 .logo-sign {
   stroke: var(--paper);
   transform-origin: center;
