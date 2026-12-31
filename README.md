@@ -30,4 +30,4 @@ npm run build   # writes the site to out/
 
 ## Colours
 
-60% page, 30% dark bands, 10% accent, in a light and a dark theme. To change the accent, run `npm run dev`, open the palette button in the header, pick a colour and press Save. It is written to `src/data/theme.json` and `src/app/icon.svg`; commit and push to publish it. The button is not part of the published site.
+60% page, 30% dark bands, 10% accent, in a light and a dark theme. To change the accent, run `npm run dev`, open the palette button in the header, pick a colour and press Save. It is written to `src/data/theme.json`; commit and push to publish it. The button is not part of the published site.

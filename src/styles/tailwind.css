@@ -308,12 +308,14 @@ body {
   cursor: pointer;
 }
 
-.logo-tile {
-  fill: var(--accent);
+.logo-sign {
+  stroke: var(--paper);
+  transform-origin: center;
+  transition: transform 0.9s var(--smooth);
 }
 
-.logo-letters {
-  stroke: var(--on-accent);
+a:hover > .logo .logo-sign {
+  transform: rotate(360deg);
 }
 
 /* How far down the page you are. */

@@ -1,9 +1,9 @@
-/** The TS mark: one bar shared by both letters. The same drawing is in src/app/icon.svg. */
+/** The ">_" mark, always black and white. The same drawing is in src/app/icon.svg. */
 export default function Logo({ className = "" }: { className?: string }) {
   return (
-    <svg viewBox="0 0 32 32" fill="none" className={className} aria-hidden>
-      <rect width="32" height="32" rx="8" className="logo-tile" />
-      <path d="M5.5 9.5h21M10.5 9.5v14M18 9.5v6.5h7v7h-9" className="logo-letters" strokeWidth="3.4" />
+    <svg viewBox="0 0 24 24" fill="none" className={`logo ${className}`} aria-hidden>
+      <circle cx="12" cy="12" r="12" className="fill-ink" />
+      <path d="M8 8l4 4-4 4M13 15h3" className="logo-sign" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
     </svg>
   );
 }
