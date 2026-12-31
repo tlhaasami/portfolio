@@ -5,16 +5,18 @@ import { AppWindow, Braces, Database, Sparkles } from "lucide-react";
 
 type Point = [number, number];
 
-/** The places a request visits. Positions are fractions of the first screen. */
+/**
+ * The places a request visits, as fractions of the first screen.
+ * Phones get a gentle zigzag. Wide screens get a straight row in the space below the text, so only `x` counts there.
+ */
 const stops = [
-  { Icon: AppWindow, label: "Interface", wide: [0.62, 0.105], phone: [0.14, 0.9] },
-  { Icon: Braces, label: "API", wide: [0.9, 0.125], phone: [0.38, 0.87] },
-  { Icon: Database, label: "Database", wide: [0.925, 0.52], phone: [0.62, 0.9] },
-  { Icon: Sparkles, label: "AI", wide: [0.58, 0.85], phone: [0.86, 0.87] },
-] as const;
-
-const enter = { wide: [[-0.03, 0.2], [0.28, 0.07]], phone: [[-0.1, 0.86]] } as const;
-const leave = { wide: [[0.36, 0.93], [0.2, 1.06]], phone: [[1.1, 0.9]] } as const;
+  { Icon: AppWindow, label: "Interface", x: 0.14, y: 0.9 },
+  { Icon: Braces, label: "API", x: 0.38, y: 0.87 },
+  { Icon: Database, label: "Database", x: 0.62, y: 0.9 },
+  { Icon: Sparkles, label: "AI", x: 0.86, y: 0.87 },
+];
+const enter = { x: -0.1, y: 0.86 };
+const leave = { x: 1.1, y: 0.9 };
 
 const LAP = 18; // Seconds for one packet to travel the whole route.
 const PACKETS = 3;
@@ -43,11 +45,12 @@ function curve(points: Point[]) {
   );
 }
 
-function plan(width: number, height: number): Route {
-  const size = width < 900 ? "phone" : "wide";
-  const scale = ([x, y]: readonly [number, number]): Point => [x * width, y * height];
-  const spots = stops.map((s) => scale(s[size]));
-  const path = curve([...enter[size].map(scale), ...spots, ...leave[size].map(scale)]);
+/** `space` is the empty room below the text, in pixels. */
+function plan(width: number, height: number, space: number): Route {
+  const row = height - space * 0.58;
+  const scale = ({ x, y }: { x: number; y: number }): Point => [x * width, width < 900 ? y * height : row];
+  const spots = stops.map(scale);
+  const path = curve([scale(enter), ...spots, scale(leave)]);
 
   const shape = document.createElementNS("http://www.w3.org/2000/svg", "path");
   shape.setAttribute("d", path);
@@ -60,7 +63,7 @@ function plan(width: number, height: number): Route {
   return { width, height, path, places };
 }
 
-/** Background of the first screen: requests travelling through the parts of a product. Decoration only. */
+/** The row under the first screen's text: requests travelling through the parts of a product. Decoration only. */
 export default function RequestRoute() {
   const root = useRef<HTMLDivElement>(null);
   const [route, setRoute] = useState<Route | null>(null);
@@ -69,7 +72,8 @@ export default function RequestRoute() {
     if (!root.current) return;
     const observer = new ResizeObserver(([entry]) => {
       const { width, height } = entry.contentRect;
-      setRoute(plan(width, height));
+      const space = parseFloat(getComputedStyle(entry.target.parentElement!).paddingBottom);
+      setRoute(plan(width, height, space));
     });
     observer.observe(root.current);
     return () => observer.disconnect();
