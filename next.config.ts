@@ -5,11 +5,8 @@ const repoName = process.env.GITHUB_REPOSITORY
   ? `/${process.env.GITHUB_REPOSITORY.split('/')[1]}`
   : "";
 
-const isDev = process.env.NODE_ENV === "development";
-
 const nextConfig: NextConfig = {
-  // Files named *.dev.ts work only under "npm run dev" and are never published.
-  ...(isDev ? { pageExtensions: ["dev.ts", "tsx", "ts"] } : { output: "export" }),
+  output: "export",
   // Writes services/index.html, which every static host can serve.
   trailingSlash: true,
   images: {

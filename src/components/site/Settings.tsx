@@ -5,32 +5,6 @@ import { Palette } from "lucide-react";
 import theme from "@/data/theme.json";
 import { accents, readable, showAccent } from "@/lib/accent";
 
-/** Under "npm run dev" only: makes the chosen colour the default for every visitor. */
-function UseForEveryone({ accent, onSaved }: { accent: string; onSaved: () => void }) {
-  const [saved, setSaved] = useState(theme.accent);
-  const [state, setState] = useState<"ready" | "saving" | "failed">("ready");
-
-  const save = async () => {
-    setState("saving");
-    const answer = await fetch("/api/accent/", { method: "POST", body: JSON.stringify({ accent }) }).catch(() => null);
-    setState(answer?.ok ? "ready" : "failed");
-    if (!answer?.ok) return;
-    setSaved(accent);
-    onSaved();
-  };
-
-  return (
-    <div className="mt-4 border-t border-ink/15 pt-4">
-      <button type="button" onClick={save} disabled={accent === saved || state === "saving"} className="button button-main w-full justify-center disabled:cursor-default disabled:opacity-50">
-        {state === "saving" ? "Saving…" : accent === saved ? "This is the site's colour" : "Use for everyone"}
-      </button>
-      <p role="status" className="mt-3 text-sm leading-snug">
-        {state === "failed" ? "The colour didn't save. Check that npm run dev is still running, then try again." : "Only you see this button. Push to master to update the live site."}
-      </p>
-    </div>
-  );
-}
-
 /** The colour button in the header and the panel it opens. The browser closes the panel on Escape or an outside click. */
 export default function Settings() {
   const [accent, setAccent] = useState(theme.accent);
@@ -75,7 +49,6 @@ export default function Settings() {
           Pick your own
           <input type="color" value={accent} onChange={(e) => choose(readable(e.target.value))} className="colour-input" />
         </label>
-        {process.env.NODE_ENV === "development" && <UseForEveryone accent={accent} onSaved={() => showAccent(accent, accent)} />}
       </div>
     </>
   );

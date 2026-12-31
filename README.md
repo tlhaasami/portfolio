@@ -30,4 +30,4 @@ npm run build   # writes the site to out/
 
 ## Colours
 
-60% page, 30% dark bands, 10% accent, in a light and a dark theme. Visitors can try another accent with the palette button in the header; it is saved in their browser only. To change the default for everyone, run `npm run dev`, pick a colour there and press **Use for everyone**. It is written to `src/data/theme.json`; commit and push to publish it. That button is not part of the published site.
+60% page, 30% dark bands, 10% accent, in a light and a dark theme. Visitors can try another accent with the palette button in the header; it is saved in their browser only. To change the default, edit `src/data/theme.json`.

@@ -30,10 +30,10 @@ export function readable(hex: string) {
 export const restoreAccent = `try{var a=localStorage.getItem("accent");if(/^#[0-9a-f]{6}$/.test(a))document.documentElement.style.setProperty("--accent",a)}catch(e){}`;
 
 /** Changes the colour for this visitor only. The site's own colour is in theme.json. */
-export function showAccent(value: string, siteAccent = theme.accent) {
+export function showAccent(value: string) {
   document.documentElement.style.setProperty("--accent", value);
   try {
-    if (value === siteAccent) localStorage.removeItem("accent");
+    if (value === theme.accent) localStorage.removeItem("accent");
     else localStorage.setItem("accent", value);
   } catch {
     // Private windows can refuse storage. The colour still changes for this visit.
