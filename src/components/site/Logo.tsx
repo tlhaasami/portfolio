@@ -1,4 +1,4 @@
-/** The ">_" mark, in the accent colour. The same drawing is in src/app/icon.svg. */
+/** The ">_" mark, in the accent colour. The browser tab uses src/app/icon.svg, the same drawing in black and white, because a tab icon can't follow a visitor's colour. */
 export default function Logo({ className = "" }: { className?: string }) {
   return (
     <svg viewBox="0 0 24 24" fill="none" className={`logo ${className}`} aria-hidden>
