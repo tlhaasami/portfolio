@@ -308,15 +308,27 @@ body {
   cursor: pointer;
 }
 
-/* Turns once when you point at the logo. */
-.logo-sign {
-  stroke: var(--on-accent);
-  transform-origin: center;
-  transition: transform 0.9s var(--smooth);
+.logo-tile {
+  fill: #0d0d0d;
 }
 
-a:hover > .logo .logo-sign {
-  transform: rotate(360deg);
+.dark .logo-tile {
+  fill: #2e2e2e;
+}
+
+/* Blinks like a cursor when you point at the logo. */
+.logo-line {
+  stroke: var(--accent);
+}
+
+a:hover > .logo .logo-line {
+  animation: blink 0.9s steps(1) infinite;
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
 }
 
 /* How far down the page you are. */

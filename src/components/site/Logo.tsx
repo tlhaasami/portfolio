@@ -1,9 +1,13 @@
-/** The ">_" mark, in the accent colour. The browser tab uses src/app/icon.svg, the same drawing in black and white, because a tab icon can't follow a visitor's colour. */
+/**
+ * The "T_" mark: an initial at a command prompt. Only the line takes the accent colour.
+ * The browser tab uses src/app/icon.svg, the same drawing in black and white.
+ */
 export default function Logo({ className = "" }: { className?: string }) {
   return (
-    <svg viewBox="0 0 24 24" fill="none" className={`logo ${className}`} aria-hidden>
-      <circle cx="12" cy="12" r="12" className="fill-accent" />
-      <path d="M8 8l4 4-4 4M13 15h3" className="logo-sign" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+    <svg viewBox="0 0 32 32" fill="none" strokeWidth="3.6" className={`logo ${className}`} aria-hidden>
+      <rect width="32" height="32" rx="8" className="logo-tile" />
+      <path d="M6.5 9.5h12M12.5 9.5v14" stroke="#fff" />
+      <path d="M18 21.7h8" className="logo-line" />
     </svg>
   );
 }
