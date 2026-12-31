@@ -310,7 +310,7 @@ body {
 
 /* Turns once when you point at the logo. */
 .logo-sign {
-  stroke: var(--paper);
+  stroke: var(--on-accent);
   transform-origin: center;
   transition: transform 0.9s var(--smooth);
 }
