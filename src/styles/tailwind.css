@@ -250,7 +250,7 @@ body {
   background: color-mix(in oklab, currentColor, transparent 90%);
 }
 
-/* The settings panel under the header. It appears only under "npm run dev". */
+/* The settings panel under the header. */
 .settings {
   position: fixed;
   inset: 4.5rem max(1rem, calc((100vw - 82rem) / 2 + 2rem)) auto auto;

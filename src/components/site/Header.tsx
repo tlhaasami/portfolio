@@ -62,7 +62,7 @@ export default function Header({ home = "" }: { home?: string }) {
           ))}
         </nav>
         <div className="flex">
-          {process.env.NODE_ENV === "development" && <Settings />}
+          <Settings />
           <ThemeToggle />
         </div>
         <a href={`${home}#contact`} className="button button-main !min-h-10 !hidden md:!inline-flex">

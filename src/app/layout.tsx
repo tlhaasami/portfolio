@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Geist } from "next/font/google";
 import theme from "@/data/theme.json";
+import { restoreAccent } from "@/lib/accent";
 import { pageMeta, siteDescription, siteTitle, siteUrl } from "@/lib/seo";
 import "../styles/tailwind.css";
 
@@ -24,7 +25,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
       suppressHydrationWarning
     >
       <body className="flex min-h-dvh flex-col">
-        <script dangerouslySetInnerHTML={{ __html: setTheme }} />
+        <script dangerouslySetInnerHTML={{ __html: `${setTheme};${restoreAccent}` }} />
         {children}
       </body>
     </html>
