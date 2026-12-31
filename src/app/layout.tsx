@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Geist } from "next/font/google";
+import theme from "@/data/theme.json";
 import { pageMeta, siteDescription, siteTitle, siteUrl } from "@/lib/seo";
 import "../styles/tailwind.css";
 
@@ -19,6 +20,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
       lang="en"
       className={`${geist.variable} scrollbar-none antialiased`}
       data-scroll-behavior="smooth"
+      style={{ "--accent": theme.accent } as React.CSSProperties}
       suppressHydrationWarning
     >
       <body className="flex min-h-dvh flex-col">

@@ -2,9 +2,8 @@
 
 @custom-variant dark (&:where(.dark, .dark *));
 
-/* 60% page, 30% bands and text, 10% accent. To change the third colour, edit only the two --accent lines. */
+/* 60% page, 30% bands and text, 10% accent. The accent, --accent, comes from src/data/theme.json. */
 :root {
-  --accent: #c8f03c;
   --on-accent: #0d0d0d;
   --smooth: cubic-bezier(0.22, 1, 0.36, 1);
   --paper: #ffffff;
@@ -249,6 +248,64 @@ body {
 
 .theme-toggle:hover {
   background: color-mix(in oklab, currentColor, transparent 90%);
+}
+
+/* The settings panel under the header. It appears only under "npm run dev". */
+.settings {
+  position: fixed;
+  inset: 4.5rem max(1rem, calc((100vw - 82rem) / 2 + 2rem)) auto auto;
+  width: min(19rem, calc(100vw - 2rem));
+  max-height: calc(100svh - 5.5rem);
+  margin: 0;
+  padding: 1.25rem;
+  overflow-y: auto;
+  border: 1px solid color-mix(in oklab, var(--ink), transparent 80%);
+  border-radius: 1rem;
+  background: var(--paper);
+  color: var(--ink);
+  box-shadow: 0 1rem 2.5rem rgb(0 0 0 / 0.18);
+}
+
+.settings:popover-open {
+  animation: arrive 0.3s var(--smooth);
+}
+
+.swatch {
+  height: 3rem;
+  border-radius: 0.6rem;
+  cursor: pointer;
+  outline: 2px solid transparent;
+  outline-offset: 3px;
+  transition: outline-color 0.2s;
+}
+
+.swatch input {
+  width: 100%;
+  height: 100%;
+  cursor: pointer;
+  opacity: 0;
+}
+
+.swatch:hover {
+  outline-color: var(--field);
+}
+
+.swatch:has(:checked) {
+  outline-color: var(--ink);
+}
+
+.swatch:has(:focus-visible) {
+  outline-width: 4px;
+}
+
+.colour-input {
+  width: 4rem;
+  height: 2.75rem;
+  padding: 0.2rem;
+  border: 1px solid var(--field);
+  border-radius: 0.5rem;
+  background: none;
+  cursor: pointer;
 }
 
 .logo-tile {

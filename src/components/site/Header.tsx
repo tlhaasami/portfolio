@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Menu, X } from "lucide-react";
 import Logo from "./Logo";
+import Settings from "./Settings";
 import ThemeToggle from "./ThemeToggle";
 import { navLinks } from "@/lib/content";
 
@@ -60,7 +61,10 @@ export default function Header({ home = "" }: { home?: string }) {
             </a>
           ))}
         </nav>
-        <ThemeToggle />
+        <div className="flex">
+          {process.env.NODE_ENV === "development" && <Settings />}
+          <ThemeToggle />
+        </div>
         <a href={`${home}#contact`} className="button button-main !min-h-10 !hidden md:!inline-flex">
           Contact
         </a>
